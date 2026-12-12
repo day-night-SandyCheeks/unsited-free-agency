@@ -18,7 +18,11 @@ maintenance invoice after that is $50 (kind="maintenance").
 
 The autopilot writes the first invoice automatically for any business
 marked closed, and a $50 invoice automatically when a client's monthly
-maintenance comes due. Run one by hand:
+maintenance comes due. The first invoice also carries one plain line
+telling the client their finished website goes live at their delivered
+URL once payment clears (delivered_base_url + their slug) — so the
+client already has the link before paying and no post-payment email is
+needed. Run one by hand:
 
     python invoice.py --business "Joe's Tacos" --email owner@example.com
     python invoice.py --business "Joe's Tacos" --maintenance
@@ -115,6 +119,23 @@ def payment_block_html(total, reference, link):
             f"Reference: {html_lib.escape(reference)}")
 
 
+def delivered_url(config, business):
+    """The client's finished-site URL, or "" if delivered hosting is
+    not configured yet (never invent a link)."""
+    base = ((config or {}).get("delivered_base_url") or "").rstrip("/")
+    return f"{base}/{slugify(business)}/" if base else ""
+
+
+def delivered_line_md(config, business):
+    """One plain line on the first invoice: where the finished site
+    goes live once payment clears. "" when hosting is not set up."""
+    url = delivered_url(config, business)
+    if not url:
+        return ""
+    return (f"Once your payment clears, your finished website goes "
+            f"live here: {url}")
+
+
 def build_invoice(business, config=None, date=None, build_usd=None,
                   hosting_usd=None, maintenance_usd=None, kind="build",
                   reference=None, client_email="", client_address="",
@@ -173,6 +194,14 @@ def build_invoice(business, config=None, date=None, build_usd=None,
 
     md_rows = "\n".join(
         f"| {desc} | 1 | ${amt} | ${amt} |" for desc, amt in line_items)
+    # First invoice only: the client gets their finished-site link
+    # before paying, so delivery needs no post-payment email. Her
+    # exact payment block above/below is unchanged.
+    live_line = delivered_line_md(config, business) \
+        if kind == "build" else ""
+    live_md = f"\n{live_line}\n" if live_line else ""
+    live_html = (f"<p>{html_lib.escape(live_line)}</p>\n"
+                 if live_line else "")
     md = f"""# INVOICE {number}
 
 **From:** Jessica John-Nwankwo — Riverside, CA
@@ -195,7 +224,7 @@ jessicajohnnwankwo@gmail.com
 ## How to pay
 
 {payment_block_md(total, reference, link)}
-
+{live_md}
 Thank you for your business — Jessica
 """
 
@@ -230,7 +259,7 @@ jessicajohnnwankwo@gmail.com</p>
 <tr class="total"><td colspan="3">Total due</td><td>${total}</td></tr>
 </table>
 <div class="pay">{payment_block_html(total, reference, link)}</div>
-<p>Thank you for your business — Jessica</p>
+{live_html}<p>Thank you for your business — Jessica</p>
 </body></html>
 """
     with open(md_path, "w", encoding="utf-8") as f:

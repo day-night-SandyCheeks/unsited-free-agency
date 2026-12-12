@@ -20,9 +20,18 @@ same loop rebuilt for $0, to Jessica's exact specs:
   ```
 
   ("Pay online here" links to paypal.me/CJohnNwankwo/<amount>.)
-- **Delivery + maintenance:** once a client has paid, the automation
-  prepares their final site (sales section stripped) and a delivery
-  draft, then maintains it: monthly health check + $50 invoice draft.
+- **Automatic payment-to-delivery (Dec 12):** the first invoice
+  carries one plain line — "Once your payment clears, your finished
+  website goes live here: <their delivered URL>" — so the client
+  already has the link before paying. `paypal_watch.py` checks
+  PayPal's own records (free Transaction Search API) hourly Sun-Fri
+  and in the daily run; a confident match marks paid and publishes
+  the finished site (sales section stripped) with no human tap and
+  no post-payment email. Ambiguous payments flag in the review
+  queue, never guessed. Then maintenance runs monthly: health check
+  + $50 invoice draft. Needs Jessica's two PayPal keys in the repo
+  secrets (ACTIVATION.md) — built, not switched on until she adds
+  them; manual mark-paid is the fallback until then.
 - **Completely free. Drafts only** — nothing here sends anything, ever.
   Every draft is auto-checked before it reaches Jessica (below); she
   batch-approves the passed set in one decision and reads only the
@@ -54,11 +63,19 @@ same loop rebuilt for $0, to Jessica's exact specs:
 5. **Follow up** — one draft if no reply after 3 days, then it rests.
 6. **Invoice** (`invoice.py`) — a business marked closed gets its $350
    invoice ($300 + first month) written automatically, exact payment
-   block above.
-7. **Deliver** (`delivery.py`) — Jessica confirms payment with one
-   command; the final site + delivery draft prepare themselves. The
-   daily run also clears any paid-not-delivered client, so a paying
-   client is never left waiting. The auto-checker refuses a delivery
+   block above, plus the finished-site line with the client's
+   delivered URL. The auto-checker requires that line with the
+   correct URL.
+7. **Deliver** (`paypal_watch.py` + `delivery.py`) — the watcher sees
+   the payment in PayPal's records and, on a confident match ($350 +
+   payer email/name, or one client waiting on that invoice), marks
+   paid and publishes the finished site at the URL the client
+   already has. Same amount with several clients waiting and no
+   email match = flagged in the review queue, never guessed; a
+   second $350 after delivery flags instead of double-delivering;
+   every handled transaction ID is logged (`payments_log.json`) so
+   re-runs are harmless. The daily run also clears any
+   paid-not-delivered client. The auto-checker refuses a delivery
    draft with no payment recorded.
 8. **Maintain** (`delivery.py`) — each month a client comes due, the
    $50 invoice + send-ready draft are prepared and the delivered site
@@ -120,11 +137,22 @@ account risks spam flags and a locked account long before the cap.
 Drafts-only + her sending the best ones is the safe shape; bulk
 auto-sending is exactly what this pack refuses to do.
 
-**Payment detection cannot be automated free.** PayPal.me has no
-webhook. When PayPal notifies her, one command
-(`delivery.py --mark-paid ...`) records it and delivery prepares
-itself. PayPal also takes a fee on goods-and-services payments, so
-what lands is a little under $350 / $50.
+**Payment detection is automated — once her keys are in.**
+PayPal.me itself has no webhook, but PayPal's Transaction Search API
+is free: `paypal_watch.py` reads her own transaction records hourly
+(Sun-Fri) and in the daily run, matches $350 / $50 payments to
+waiting clients, and delivers automatically on a confident match.
+It needs a free PayPal developer app's Client ID + Secret in the
+GitHub repo secrets — Jessica's one step, click-by-click in
+ACTIVATION.md. Until she does it the watcher skips cleanly and
+manual mark-paid (`delivery.py --mark-paid ...`) is the fallback.
+Honest edges: PayPal's records can lag a payment by minutes to a
+few hours, so "goes live" means within about an hour of the hourly
+check seeing it, not the same second; an ambiguous payment waits
+for her eyes instead of being guessed; PayPal takes a fee on
+goods-and-services payments, so what lands is a little under
+$350 / $50 (the watcher matches the gross $350 / $50 the client
+sent).
 
 **None of this guarantees a sale.** Her own record on cold outreach
 is 97 emails, 0 replies. A preview site is a stronger pitch, but
@@ -143,15 +171,23 @@ owners still have to say yes and pay. This pack makes the *work*
   PASSED (batch-approve) and FLAGGED (exact failed check named).
 - `tracker.py` — lead + client tracker CSV (outcomes, paid, delivered,
   maintenance schedule). Never invents an outcome.
-- `invoice.py` — $350 first invoice / $50 monthly, exact payment block.
-- `delivery.py` — mark-paid → final site + delivery draft; monthly
-  maintenance invoices + health checks.
+- `invoice.py` — $350 first invoice / $50 monthly, exact payment
+  block, finished-site line with the client's delivered URL.
+- `paypal_watch.py` — automatic payment-to-delivery: free PayPal
+  Transaction Search, confident match delivers, ambiguous flags,
+  no keys = clean skip. `payments_log.json` records handled
+  transaction IDs so nothing double-delivers.
+- `delivery.py` — final site + delivery draft (automatic via the
+  watcher, or manual mark-paid fallback); monthly maintenance
+  invoices + health checks.
 - `autopilot.py` — the daily run + review queue + honest report.
 - `config.json` — target/minimum/no-maximum, 1,800 target, $300 + $50,
   PayPal.me/CJohnNwankwo, hosting URLs (empty until published).
 - `hosting.md` — free hosting for previews and delivered sites.
-- `.github/workflows/daily.yml` — daily Sun-Fri 6 AM PT run (not
-  Sabbath). This folder is the repo root; the pack is standalone.
+- `.github/workflows/daily.yml` — daily Sun-Fri 6 AM PT run plus an
+  hourly Sun-Fri payment-check job (Sabbath-guarded; public-repo
+  Actions minutes are free). This folder is the repo root; the pack
+  is standalone.
 
 ## Daily use
 
@@ -160,8 +196,12 @@ python finder.py --region inland-empire     # grow the list (free)
 python autopilot.py --run                   # build + draft + auto-check + report
 # open drafts/REVIEW-QUEUE-<date>.md: batch-approve the PASSED set in
 # one decision, read only the FLAGGED ones, send what you approve
+python paypal_watch.py
+#   ^ one payment check now (also runs hourly + daily on GitHub);
+#     skips cleanly until her PayPal keys are in the repo secrets
 python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
-#   ^ after PayPal says they paid: final site + delivery draft prepare
+#   ^ manual fallback only: flagged payment she identified, or
+#     before the keys are in
 ```
 
 ## Verification (run, not claimed)
@@ -185,3 +225,13 @@ python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
   seeded defects (wrong price, placeholder, invented claim, malformed
   recipient, already-pitched) — 285 passed, all 15 caught with the
   failed check named.
+- Dec 12 auto-delivery: **97/97 tests pass** (81 before + 16 new in
+  `tests/test_auto_delivery.py`, mocked PayPal, no network):
+  confident $350 match publishes the finished site and flips the
+  tracker active; ambiguous $350 flags in the review queue and
+  delivers nothing; no credentials skips without touching the
+  network; wrong amount ignored; same transaction re-seen and a
+  second $350 after delivery never double-deliver; $50 maintenance
+  recorded; invoice finished-site line present with exact payment
+  block unchanged, auto-checker catches a wrong or missing
+  delivered URL.

@@ -20,7 +20,9 @@ Checks (each failure names its check):
                    no other amount, none missing, $50 tied to "month"
   invoice-block    her exact payment wording, PayPal.me/CJohnNwankwo
                    link amount == Amount due == expected total,
-                   Reference names the client
+                   Reference names the client; first invoice also
+                   carries the finished-site line with the client's
+                   correct delivered URL (when hosting is configured)
   link             preview/delivered link is the real configured URL
                    for this business, or absent — never fake/broken
   recipient        To: email exists, is well-formed, and is the
@@ -69,7 +71,7 @@ FIRST_INVOICE_USD = WEBSITE_PRICE_USD + MAINTENANCE_MONTHLY_USD  # 350
 DEFAULT_PAYPAL_HANDLE = "CJohnNwankwo"
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
-URL_RE = re.compile(r"https?://[^\s)>\]\"']+")
+URL_RE = re.compile(r"https?://[^\s)>\]\"'<]+")
 MONEY_RE = re.compile(r"\$\s?([\d,]+(?:\.\d{1,2})?)")
 MD_LINK_RE = re.compile(r"\[[^\]]*\]\([^)]*\)")
 
@@ -263,6 +265,29 @@ def _check_invoice_block(item, text, config):
         failures.append(
             f"invoice-block: Reference \"{ref_m.group(1).strip()}\" "
             f"does not name the client \"{name}\"")
+    # First invoice: the client must already hold their finished-site
+    # link, so delivery needs no post-payment email. Required exactly
+    # when delivered hosting is configured — never a fake URL before.
+    invoice_kind = item.get("invoice_kind") or (
+        "maintenance" if expected_total == MAINTENANCE_MONTHLY_USD
+        else "build")
+    base = ((config or {}).get("delivered_base_url") or "").rstrip("/")
+    if kind == "invoice" and invoice_kind == "build" and base and name:
+        expected_url = f"{base}/{slugify(name)}/"
+        line = ("Once your payment clears, your finished website "
+                f"goes live here: {expected_url}")
+        if line not in text:
+            if "goes live here:" in text:
+                failures.append(
+                    "invoice-block: finished-site line has the wrong "
+                    f"delivered URL (expected {expected_url}) — the "
+                    f"client would get someone else's link or a dead "
+                    f"one")
+            else:
+                failures.append(
+                    "invoice-block: finished-site line missing — the "
+                    "first invoice must tell the client their site "
+                    f"goes live at {expected_url} once payment clears")
     return failures
 
 
@@ -319,10 +344,17 @@ def _check_links(item, text, config):
                 f"link: delivered-site link {other_urls} is not this "
                 f"client's site ({expected})")
     elif kind in ("invoice", "maintenance"):
-        if other_urls:
+        # The one non-PayPal link allowed: this client's own
+        # delivered-site URL on their first invoice.
+        base = ((config or {}).get("delivered_base_url")
+                or "").rstrip("/")
+        allowed = f"{base}/{slug}/" if base else None
+        unexpected = [u for u in other_urls if u != allowed]
+        if unexpected:
             failures.append(
                 f"link: unexpected link in invoice draft: "
-                f"{other_urls[0]} (only the PayPal link belongs here)")
+                f"{unexpected[0]} (only the PayPal link and the "
+                f"client's own delivered-site link belong here)")
     return failures
 
 

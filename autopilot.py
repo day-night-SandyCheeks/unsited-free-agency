@@ -27,9 +27,15 @@ Each run, in order:
   4. FOLLOW-UP: one follow-up draft if no reply after 3 days.
   5. INVOICE: a business marked closed gets its $350 invoice (her exact
      payment block, PayPal.me/CJohnNwankwo) written automatically.
-  6. DELIVER: any client marked paid but not yet delivered gets the
-     final site + delivery draft prepared (delivery.py) — a paying
-     client is never left waiting.
+  6. DELIVER: the PayPal watcher (paypal_watch.py) checks PayPal's own
+     records for client payments and, on a confident match, marks paid
+     + publishes the finished site automatically — the client already
+     has the link from their invoice, so no post-payment email and no
+     mark-paid tap. Ambiguous payments flag in the review queue, never
+     guessed. Until Jessica adds her PayPal keys (ACTIVATION.md) the
+     watcher skips cleanly and manual mark-paid is the fallback. Any
+     client marked paid but not yet delivered also gets the final
+     site + delivery draft prepared (delivery.py).
   7. MAINTAIN: active clients whose $50 month is due get the monthly
      invoice + draft prepared and their site health-checked.
   8. STOP new outreach for the day after 3 closed (her Dec 8 rule;
@@ -58,6 +64,7 @@ sys.path.insert(0, BASE)
 
 import autocheck  # noqa: E402
 import delivery  # noqa: E402
+import paypal_watch  # noqa: E402
 import tracker  # noqa: E402
 from finder import contactable, load_businesses  # noqa: E402
 from invoice import build_invoice, invoice_exists  # noqa: E402
@@ -300,7 +307,20 @@ def run(date=None, max_new=None, dry_run=True):
             client_email=r.get("email") or "")
         invoices.append((r.get("business"), number, total, md_path))
 
-    # 6. Deliver to anyone paid but not yet delivered.
+    # 6. PAYMENTS + DELIVER: watcher first (confident PayPal match ->
+    # marked paid + finished site published automatically; ambiguous
+    # -> review-queue flag, never guessed; no keys yet -> skips
+    # cleanly). Then clear anyone paid-not-delivered (manual
+    # mark-paid path) so a paying client is never left waiting.
+    try:
+        payments = paypal_watch.watch(config=config, date=date)
+    except Exception as exc:
+        payments = {"skipped": False, "delivered": [],
+                    "maintenance": [], "flagged": [], "ignored": 0,
+                    "already_seen": 0,
+                    "log": [f"PayPal watcher could not check: {exc} "
+                            f"— nothing delivered or marked paid; "
+                            f"manual mark-paid still works."]}
     deliveries = delivery.deliver_paid_queue(config=config, date=date)
 
     # 7. Monthly maintenance invoices + health checks.
@@ -362,6 +382,13 @@ def run(date=None, max_new=None, dry_run=True):
     lines.append(f"\nInvoices written: {len(invoices)}")
     for name, number, total, path in invoices:
         lines.append(f"- {name}: {number}, ${total} -> {path}")
+    lines.append(f"\nPayments (PayPal watcher): "
+                 f"{len(payments['delivered'])} delivered "
+                 f"automatically, {len(payments['maintenance'])} "
+                 f"maintenance matched, {len(payments['flagged'])} "
+                 f"flagged for Jessica (never guessed)")
+    for line in payments["log"]:
+        lines.append(f"- {line}")
     lines.append(f"\nDeliveries prepared (paid clients): {len(deliveries)}")
     for d in deliveries:
         lines.append(f"- {d['business']}: site {d['site_path']}, "
@@ -384,13 +411,16 @@ def run(date=None, max_new=None, dry_run=True):
                  "queue in one decision, read only the FLAGGED ones, "
                  "send what you approve yourself, mark sent so the "
                  "tracker knows. Passing the auto-check never sends "
-                 "anything. When a client pays, mark paid "
+                 "anything. When a client pays, the PayPal watcher "
+                 "delivers automatically once her PayPal keys are in "
+                 "(ACTIVATION.md); until then, mark paid "
                  "(delivery.py) and the final site + delivery draft "
                  "prepare themselves.")
     with open(report, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return {"date": date, "built": built, "pitched": pitched,
             "followups": followups, "invoices": invoices,
+            "payments": payments,
             "deliveries": deliveries, "maintenance": maintenance,
             "closed": closed, "report": report, "counts": counts,
             "review_queue": review_queue, "bound": bound,

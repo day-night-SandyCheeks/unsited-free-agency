@@ -1,51 +1,76 @@
-# Activation — website agency automation (Dec 11 specs)
+# Activation — website agency automation (Dec 11 specs, Dec 12 auto-delivery)
 
-Built and tested (81/81, including the auto-checker). NOT live yet.
-Nothing here sends anything; Jessica approves and sends every pitch,
-invoice, and delivery note.
+Live since Dec 12: repo https://github.com/day-night-SandyCheeks/unsited-free-agency
+(public), hosting https://day-night-sandycheeks.github.io/unsited-free-agency/
+(previews + delivered), daily run Sun-Fri 6 AM PT green, 97/97 tests
+including the auto-checker and automatic payment-to-delivery.
+Nothing here sends anything; Jessica approves and sends every pitch
+and invoice. Delivery after payment is automatic once step 1 below
+is done — built, NOT switched on until then.
 
-## What she still has to do (the whole list)
+## The ONE step that is Jessica's: switch on automatic delivery (~10 min, free)
 
-1. **Create the repo** (~5 min, Freebuff or Jessica): GitHub repo
-   `unsited-free-agency` under `day-night-SandyCheeks`, upload this
-   whole folder as the repo root (it is standalone now — finder and
-   list live inside), Actions tab → run "Website agency daily" once,
-   check it goes green. After that it runs itself Sun-Fri 6 AM PT:
-   finder → build → drafts → invoices → deliveries → maintenance →
-   report, committed back to the repo.
-2. **Publish preview hosting** (~10 min, free): follow hosting.md
-   Option A (GitHub Pages), put the link in `config.json` as
-   `preview_base_url`. Same again for `delivered/` →
-   `delivered_base_url` so paid clients get a live link. Until then,
-   drafts never contain a fake link.
-3. **First businesses**: the finder step in the workflow tries
-   Overpass (Inland Empire) automatically. If it comes back empty
-   (datacenter IPs get refused), seed real ones from Google Maps:
+So that when a client pays, their finished site goes live by itself —
+no Phoenix, no mark-paid tap, no post-payment email (their invoice
+already carries their site link). The automation reads her own
+PayPal transaction records with two keys only she can create:
+
+1. **PayPal account type.** Log in at paypal.com. If the account is
+   Personal, upgrade it to Business (free): Settings (gear icon) →
+   look for "Upgrade to a Business account" and follow it. Her
+   PayPal.me/CJohnNwankwo link stays the same. (Already Business?
+   Skip this.)
+2. **Create the free developer app.** Go to developer.paypal.com →
+   Log in with the same PayPal account → **Apps & Credentials** →
+   **Create App** → name it `website-agency` → Create App.
+3. **Copy the two keys.** On the app page, make sure the **Live**
+   tab is selected (not Sandbox). Copy the **Client ID**, then
+   click **Show** under **Secret** and copy that too. These are
+   passwords — paste them only into GitHub in the next step, never
+   into chat or email.
+4. **Paste them into GitHub.** Open
+   https://github.com/day-night-SandyCheeks/unsited-free-agency →
+   **Settings** → **Secrets and variables** → **Actions** →
+   **New repository secret**. Name: `PAYPAL_CLIENT_ID`, paste the
+   Client ID, **Add secret**. Repeat: **New repository secret**,
+   Name: `PAYPAL_CLIENT_SECRET`, paste the Secret, **Add secret**.
+5. **Done.** The hourly payment check (Sun-Fri, rests on Sabbath)
+   picks the keys up by itself. From then on: client pays → within
+   about an hour the watcher sees it in PayPal's records → finished
+   site publishes at the link on their invoice. If a payment could
+   belong to more than one client, it flags in the review queue for
+   her eyes instead of guessing.
+
+**Until she does this step**, the watcher skips cleanly and the
+fallback is the old way: PayPal notifies her, one command records it
+and delivery prepares itself:
+`python delivery.py --mark-paid --business "Name" --amount 350`
+
+## What else is hers (daily, minutes)
+
+1. **Approvals:** every draft is auto-checked before it reaches her
+   (`autocheck.py`). Open `drafts/REVIEW-QUEUE-<date>.md`:
+   **batch-approve the PASSED set in one decision**, read only the
+   **FLAGGED** ones (exact failed check named — including any
+   PAYMENT FLAGS), send what she approves, mark sent. Passing the
+   auto-check never sends anything (bulk auto-sending cold email
+   risks her Gmail account).
+2. **First businesses:** the workflow's finder tries Overpass
+   (Inland Empire) automatically. If it comes back empty, seed real
+   ones from Google Maps:
    `python finder.py --seed --name "..." --phone "..." --email "..."`.
    Emails matter most — a pitch draft needs one.
-4. **Approvals (daily, hers — minutes, not hours)**: every draft is
-   auto-checked before it reaches her (`autocheck.py`: name match,
-   placeholders, exact $300 + $50/month price, invoice wording +
-   PayPal link, preview link real-or-absent, recipient,
-   already-pitched/opted-out, invented claims, length, duplicated
-   paragraphs). Open `drafts/REVIEW-QUEUE-<date>.md`: **batch-approve
-   the PASSED set in one decision** — she does not read 300 drafts —
-   then read only the **FLAGGED** ones, each with the exact failed
-   check named. Send what she approves, mark sent. Passing the
-   auto-check never sends anything; approval and sending stay hers
-   (bulk auto-sending cold email risks her Gmail account).
-5. **When a client pays**: PayPal notifies her; one command records it
-   and delivery prepares itself:
-   `python delivery.py --mark-paid --business "Name" --amount 350`
-   Then approve + send the delivery draft. Monthly $50 maintenance
-   invoices prepare themselves when due; she approves + sends.
+3. **Flagged payments only:** if the review queue flags a payment,
+   she says who paid and mark-paid (above) delivers. Confident
+   payments need nothing from her.
 
 ## Already set, nothing for her to add
 
 - Price $300 + $50/month maintenance, on every preview and pitch.
 - Invoice built in with her exact wording; payment method
-  PayPal.me/CJohnNwankwo is already in config — she does not need to
-  add a payment method anywhere else.
+  PayPal.me/CJohnNwankwo already in config; first invoice carries
+  the client's finished-site link.
+- Hosting live; preview/delivered URLs set in config.
 - Throughput: target 300/day, minimum 5/day, no maximum, 1,800-client
   target list. The daily report says what actually bound each day
   (usually: the list) and the auto-check passed/flagged counts.
@@ -56,7 +81,10 @@ invoice, and delivery note.
   hard part, not the building. Regions exhaust; emails are scarce in
   free data. Overture Maps bulk export + `--import-csv` is the scale
   path, and it needs a one-time export step.
-- PayPal.me payment detection cannot be automated for free — the
-  mark-paid tap above is the one human step in the paid flow.
+- Automatic delivery is built and tested but **not switched on**
+  until the two PayPal keys are in the repo secrets (step 1 above).
+  PayPal's records can lag a payment by minutes to a few hours, so
+  the site goes live within about an hour of the hourly check seeing
+  the payment, not the same second.
 - No sale is guaranteed. This makes the work 300/day-capable; owners
   still have to say yes and pay.

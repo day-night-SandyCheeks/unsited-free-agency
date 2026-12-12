@@ -4,11 +4,14 @@
 clients actually get the website once they are paid." This module is
 that guarantee, as far as free automation honestly goes:
 
-  1. PAYMENT: a PayPal.me link has no free webhook — nothing can watch
-     Jessica's PayPal for her. When PayPal notifies her that a client
-     paid, she runs one command (or tells Phoenix):
+  1. PAYMENT: automatic since Dec 12 — paypal_watch.py checks
+     PayPal's own records (free Transaction Search API) hourly and in
+     the daily run; a confident match marks paid and delivers with no
+     human tap, an ambiguous one flags for Jessica. It needs her
+     PayPal keys in the repo secrets (ACTIVATION.md); until then, or
+     for a flagged payment she identifies, one command records it:
          python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
-     That is the single human tap in the whole paid flow.
+     That manual path is the fallback, not the normal path.
   2. DELIVERY (same run, automatic): the preview is turned into the
      client's final site (sales section stripped, "preview" wording
      removed) in delivered/<slug>/, a delivery email DRAFT is written
@@ -23,11 +26,11 @@ that guarantee, as far as free automation honestly goes:
      site (file present, business name/phone intact, no sales section
      left in), and advances the next due date. Jessica approves/sends.
 
-What this cannot do for free, stated plainly: detect the PayPal payment
-by itself, publish to hosting it has no credentials for, or make
-content changes the client never asked for. Hosting publish is the
-one-time GitHub Pages setup in hosting.md; after that, delivered/ is
-what gets published.
+What this cannot do, stated plainly: publish to hosting it has no
+credentials for, or make content changes the client never asked for.
+Hosting publish is GitHub Pages (live since Dec 12, see hosting.md);
+delivered/ is what gets published, and the client already holds that
+link from their first invoice.
 """
 
 import argparse
