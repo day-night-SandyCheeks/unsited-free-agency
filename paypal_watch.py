@@ -36,6 +36,14 @@ PAYPAL_API_BASE selects the API host; default is live
 (https://api-m.paypal.com), sandbox is
 https://api-m.sandbox.paypal.com.
 
+Stripe (stripe_watch.py, Dec 12) is the second watcher: clients can
+pay by card/wallets/Cash App/Klarna/bank (ACH) at Jessica's Stripe
+Payment Links on the invoice. Both watchers share this module's
+matching (match_payment), handling (handle_payments), review-queue
+flags, and payments_log.json (entries carry a "source"), so a client
+paying once — by either route — delivers exactly once; a second
+$350 by the other route flags as already-paid, never double-delivers.
+
 Runs hourly Sun-Fri from the workflow (payment-check job) and inside
 the daily autopilot run. Nothing here sends an email or contacts a
 business; the only outputs are tracker marks, the delivered site
@@ -139,6 +147,7 @@ def normalize_payment(detail):
     ).strip()
     return {
         "transaction_id": info.get("transaction_id") or "",
+        "source": "paypal",
         "amount": value,
         "date": (info.get("transaction_initiation_date") or "")[:10],
         "payer_email": (payer.get("email_address") or "").strip(),
@@ -242,7 +251,7 @@ def save_payments_log(entries, path=None):
         f.write("\n")
 
 
-def _flag_in_review_queue(flagged, date):
+def _flag_in_review_queue(flagged, date, label="PayPal"):
     """Append payment flags to today's review queue (create it if the
     daily run has not). Returns the path."""
     os.makedirs(DRAFTS_DIR, exist_ok=True)
@@ -253,17 +262,17 @@ def _flag_in_review_queue(flagged, date):
     lines.append(f"\n## PAYMENT FLAGS — needs your eyes "
                  f"({len(flagged)})\n")
     lines.append(
-        "PayPal received money the automation could not safely match "
-        "to one client, so it did NOT deliver anything for these. "
-        "When you know who paid, mark them paid and delivery prepares "
-        "itself: `python delivery.py --mark-paid --business \"Name\" "
-        "--amount 350`\n")
+        f"{label} received money the automation could not safely "
+        "match to one client, so it did NOT deliver anything for "
+        "these. When you know who paid, mark them paid and delivery "
+        "prepares itself: `python delivery.py --mark-paid "
+        "--business \"Name\" --amount 350`\n")
     for flag in flagged:
         p = flag["payment"]
         who = p["payer_email"] or p["payer_name"] or "unknown payer"
         lines.append(
             f"- [ ] ${p['amount']:g} from {who} on {p['date'] or date} "
-            f"(PayPal transaction {p['transaction_id']})")
+            f"({label} transaction {p['transaction_id']})")
         lines.append(f"  - Why flagged: {flag['why']}")
         names = [r.get("business") for r in flag["candidates"]]
         if names:
@@ -273,39 +282,29 @@ def _flag_in_review_queue(flagged, date):
     return path
 
 
-def watch(config=None, date=None, env=None, fetch=None):
-    """One payment check. Returns a result dict; never sends anything.
+def handle_payments(payments, config=None, date=None,
+                    source="paypal", label="PayPal"):
+    """Match + act on normalized payments from either watcher.
 
-    No credentials -> {"skipped": True, ...} and a clear log line;
-    manual mark-paid stays the fallback until Jessica adds the keys.
+    Shared by paypal_watch.watch and stripe_watch.watch so the two
+    routes can never double-deliver: one payments_log.json (entries
+    carry "source"; older entries without one are PayPal), one
+    matcher, one review-queue flag path. Confident match delivers /
+    records; ambiguous flags, never guessed; other amounts ignored.
+    Returns the result dict; never sends anything.
     """
     config = config if config is not None else load_config()
     date = date or _today()
-    env = env if env is not None else os.environ
-    client_id = (env.get("PAYPAL_CLIENT_ID") or "").strip()
-    client_secret = (env.get("PAYPAL_CLIENT_SECRET") or "").strip()
     result = {"skipped": False, "delivered": [], "maintenance": [],
               "flagged": [], "ignored": 0, "already_seen": 0,
               "log": []}
-    if not client_id or not client_secret:
-        result["skipped"] = True
-        result["log"].append(
-            "PayPal watcher skipped: PAYPAL_CLIENT_ID / "
-            "PAYPAL_CLIENT_SECRET not set yet — automatic delivery "
-            "is built but not switched on; manual mark-paid "
-            "(delivery.py) remains the fallback.")
-        return result
-
-    details = fetch_transactions(
-        client_id, client_secret, env.get("PAYPAL_API_BASE"), date,
-        fetch=fetch)
-    payments = [p for p in (normalize_payment(d) for d in details)
-                if p and p["transaction_id"]]
     log_entries = load_payments_log()
-    seen_ids = {e.get("transaction_id") for e in log_entries}
+    seen = {((e.get("source") or "paypal"), e.get("transaction_id"))
+            for e in log_entries}
 
     for payment in payments:
-        if payment["transaction_id"] in seen_ids:
+        payment.setdefault("source", source)
+        if (payment["source"], payment["transaction_id"]) in seen:
             result["already_seen"] += 1
             continue
         rows = tracker.load_tracker()
@@ -314,6 +313,7 @@ def watch(config=None, date=None, env=None, fetch=None):
             result["ignored"] += 1
             continue  # not logged: other money is not ours to track
         entry = {"transaction_id": payment["transaction_id"],
+                 "source": payment["source"],
                  "amount": payment["amount"],
                  "payer_email": payment["payer_email"],
                  "payer_name": payment["payer_name"],
@@ -332,7 +332,8 @@ def watch(config=None, date=None, env=None, fetch=None):
                  "site_path": delivered.get("site_path", "")})
             result["log"].append(
                 f"Payment matched: {name} paid "
-                f"${payment['amount']:g} — finished site published"
+                f"${payment['amount']:g} via {label} — finished site "
+                f"published"
                 + (f" at {entry['site_url']}" if entry["site_url"]
                    else " (delivered hosting URL not configured)"))
         elif action == "maintenance":
@@ -343,7 +344,7 @@ def watch(config=None, date=None, env=None, fetch=None):
                         if r.get("business") == name), None)
             if row is not None:
                 note = (f"maintenance ${payment['amount']:g} paid "
-                        f"{payment['date'] or date} via PayPal "
+                        f"{payment['date'] or date} via {label} "
                         f"{payment['transaction_id']}")
                 row["notes"] = "; ".join(
                     x for x in [(row.get("notes") or "").strip(), note]
@@ -365,17 +366,45 @@ def watch(config=None, date=None, env=None, fetch=None):
                 f"Payment flagged for Jessica: "
                 f"${payment['amount']:g} from {who} — {why}.")
         log_entries.append(entry)
-        seen_ids.add(payment["transaction_id"])
+        seen.add((payment["source"],
+                  payment["transaction_id"]))
 
     if result["flagged"]:
         result["review_queue"] = _flag_in_review_queue(
-            result["flagged"], date)
+            result["flagged"], date, label=label)
     save_payments_log(log_entries)
     if not (result["delivered"] or result["maintenance"]
             or result["flagged"]):
         result["log"].append(
-            "PayPal watcher: no new client payments to act on.")
+            f"{label} watcher: no new client payments to act on.")
     return result
+
+
+def watch(config=None, date=None, env=None, fetch=None):
+    """One PayPal payment check. Returns a result dict; never sends
+    anything. No credentials -> {"skipped": True, ...} and a clear
+    log line; manual mark-paid stays the fallback until Jessica
+    adds the keys."""
+    config = config if config is not None else load_config()
+    date = date or _today()
+    env = env if env is not None else os.environ
+    client_id = (env.get("PAYPAL_CLIENT_ID") or "").strip()
+    client_secret = (env.get("PAYPAL_CLIENT_SECRET") or "").strip()
+    if not client_id or not client_secret:
+        return {"skipped": True, "delivered": [], "maintenance": [],
+                "flagged": [], "ignored": 0, "already_seen": 0,
+                "log": [
+                    "PayPal watcher skipped: PAYPAL_CLIENT_ID / "
+                    "PAYPAL_CLIENT_SECRET not set yet — automatic "
+                    "delivery is built but not switched on; manual "
+                    "mark-paid (delivery.py) remains the fallback."]}
+    details = fetch_transactions(
+        client_id, client_secret, env.get("PAYPAL_API_BASE"), date,
+        fetch=fetch)
+    payments = [p for p in (normalize_payment(d) for d in details)
+                if p and p["transaction_id"]]
+    return handle_payments(payments, config=config, date=date,
+                           source="paypal", label="PayPal")
 
 
 def main():

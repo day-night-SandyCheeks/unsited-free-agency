@@ -25,7 +25,10 @@ Checks (each failure names its check):
                    correct delivered URL (when hosting is configured);
                    maintenance invoice carries the updates-included
                    line with the client's correct request link (when
-                   the request form is configured)
+                   the request form is configured); a Stripe payment
+                   link, when configured for that amount, must be
+                   present and exact — a wrong or unconfigured Stripe
+                   link flags, and pitches never carry payment links
   link             preview/delivered link is the real configured URL
                    for this business, or absent — never fake/broken
   recipient        To: email exists, is well-formed, and is the
@@ -154,6 +157,17 @@ def _paypal_handle(config):
     return m.group(1) if m else DEFAULT_PAYPAL_HANDLE
 
 
+def _stripe_link(config, total):
+    """Configured Stripe Payment Link for this amount, or ""."""
+    return ((config or {}).get(f"stripe_payment_link_{int(total)}")
+            or "").strip()
+
+
+def _stripe_urls(text):
+    return [u for u in URL_RE.findall(text)
+            if u.startswith("https://buy.stripe.com/")]
+
+
 def _check_name(item, text):
     failures = []
     name = (item.get("business") or "").strip()
@@ -268,6 +282,32 @@ def _check_invoice_block(item, text, config):
         failures.append(
             f"invoice-block: Reference \"{ref_m.group(1).strip()}\" "
             f"does not name the client \"{name}\"")
+    # Stripe: when her Payment Link for this amount is configured,
+    # the invoice must offer it exactly (both ways to pay); any
+    # other Stripe link — wrong amount's link, someone else's link,
+    # or a Stripe link before she configured one — flags. Money
+    # must never route to a link she did not set.
+    configured_stripe = _stripe_link(config, expected_total)
+    stripe_urls = _stripe_urls(text)
+    if configured_stripe:
+        if configured_stripe not in stripe_urls:
+            failures.append(
+                "invoice-block: Stripe payment link missing or "
+                f"wrong (expected {configured_stripe}) — the "
+                f"invoice must offer card/wallet/bank payment at "
+                f"her exact link for ${expected_total}")
+        wrong = [u for u in stripe_urls if u != configured_stripe]
+        if wrong:
+            failures.append(
+                f"invoice-block: unexpected Stripe link {wrong[0]} "
+                f"— only her configured link for "
+                f"${expected_total} belongs here")
+    elif stripe_urls:
+        failures.append(
+            f"invoice-block: Stripe link {stripe_urls[0]} present "
+            f"but no Stripe link is configured for "
+            f"${expected_total} — unconfigured payment links never "
+            f"go out")
     # First invoice: the client must already hold their finished-site
     # link, so delivery needs no post-payment email. Required exactly
     # when delivered hosting is configured — never a fake URL before.
@@ -339,7 +379,10 @@ def _check_links(item, text, config):
     handle = _paypal_handle(config)
     paypal_urls = [u for u in real_urls
                    if u.startswith(f"https://paypal.me/{handle}/")]
-    other_urls = [u for u in real_urls if u not in paypal_urls]
+    stripe_urls = [u for u in real_urls
+                   if u.startswith("https://buy.stripe.com/")]
+    other_urls = [u for u in real_urls
+                  if u not in paypal_urls and u not in stripe_urls]
 
     if kind in ("pitch", "followup", "whatsapp"):
         base = ((config or {}).get("preview_base_url") or "").rstrip("/")
@@ -348,6 +391,10 @@ def _check_links(item, text, config):
             failures.append(
                 "link: pitch contains a PayPal payment link — pitches "
                 "never ask for payment")
+        if stripe_urls:
+            failures.append(
+                "link: pitch contains a Stripe payment link — "
+                "pitches never ask for payment")
         if expected is None and other_urls:
             failures.append(
                 f"link: preview hosting is not set up yet but the "
@@ -368,6 +415,10 @@ def _check_links(item, text, config):
             failures.append(
                 "link: delivery note contains a PayPal payment link — "
                 "the client already paid")
+        if stripe_urls:
+            failures.append(
+                "link: delivery note contains a Stripe payment "
+                "link — the client already paid")
         # Allowed besides the delivered link: this client's own
         # change-request form link (updates included).
         req = _request_url(config, slug)
@@ -388,9 +439,10 @@ def _check_links(item, text, config):
                 f"{unexpected[0]} (only the client's delivered-site "
                 f"and change-request links belong here)")
     elif kind in ("invoice", "maintenance"):
-        # Non-PayPal links allowed: this client's own delivered-site
+        # Non-payment links allowed: this client's own delivered-site
         # URL (first invoice) and their change-request form link
-        # (maintenance). Nothing else.
+        # (maintenance). PayPal/Stripe link exactness is checked in
+        # _check_invoice_block. Nothing else belongs here.
         base = ((config or {}).get("delivered_base_url")
                 or "").rstrip("/")
         allowed = {f"{base}/{slug}/"} if base else set()
@@ -404,9 +456,9 @@ def _check_links(item, text, config):
         if unexpected:
             failures.append(
                 f"link: unexpected link in invoice draft: "
-                f"{unexpected[0]} (only the PayPal link, the "
-                f"client's own delivered-site link, and their "
-                f"change-request link belong here)")
+                f"{unexpected[0]} (only the PayPal link, her exact "
+                f"Stripe link, the client's own delivered-site "
+                f"link, and their change-request link belong here)")
     return failures
 
 
@@ -744,7 +796,8 @@ def render_review_queue(passed, flagged, date):
         f"# Review queue — {date}\n",
         f"The auto-checker checked all {total} drafts before they "
         f"reached you (name, placeholders, $300 + $50/month price, "
-        f"invoice wording + PayPal link, preview link, recipient, "
+        f"invoice wording + PayPal/Stripe payment links, preview "
+        f"link, recipient, "
         f"already-pitched/opted-out, invented claims, length, "
         f"duplicated paragraphs).\n",
         f"## PASSED auto-checks ({len(passed)}) — batch approve\n",

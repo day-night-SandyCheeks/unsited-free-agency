@@ -22,6 +22,14 @@ client's request link (the free Cloudflare Worker form once Jessica
 deploys it — config maintenance_request_url; until then the line
 says reply to the email). Her exact payment block is unchanged.
 
+Stripe (Dec 12): when Jessica's Stripe Payment Links are in config
+(stripe_payment_link_350 / stripe_payment_link_50), every invoice
+also offers paying by card, Apple Pay, Google Pay, Cash App,
+Klarna, or bank (ACH) at that link — both ways to pay, plainly.
+Her exact PayPal block above stays unchanged. Empty links =
+invoices look exactly as before. stripe_watch.py then detects the
+Stripe payment and delivers automatically, same as PayPal.
+
 The autopilot writes the first invoice automatically for any business
 marked closed, and a $50 invoice automatically when a client's monthly
 maintenance comes due. The first invoice also carries one plain line
@@ -36,9 +44,9 @@ needed. Run one by hand:
 Writes invoices/INV-YYYY-NNNN-DATE-<slug>.md and .html (open the .html
 in a browser, print to PDF). Numbers run in one sequence per year.
 Nothing here sends anything — Jessica approves and sends each invoice.
-PayPal takes a fee on goods-and-services payments, so the amount that
-lands is a little under the invoice total; check the exact fee in the
-PayPal account.
+PayPal and Stripe both take a fee, so the amount that lands is a
+little under the invoice total (Stripe bank/ACH is the smallest:
+0.8% capped at $5 — see README fee math).
 """
 
 import argparse
@@ -123,6 +131,34 @@ def payment_block_html(total, reference, link):
             f'<a href="{html_lib.escape(link)}">Pay online here</a><br>\n'
             f"Amount due: ${int(total)} USD<br>\n"
             f"Reference: {html_lib.escape(reference)}")
+
+
+def stripe_link(config, total):
+    """Jessica's Stripe Payment Link for this amount, or "" until
+    she creates the links and they land in config (never invent
+    one). Keys are stripe_payment_link_350 / stripe_payment_link_50."""
+    return ((config or {}).get(f"stripe_payment_link_{int(total)}")
+            or "").strip()
+
+
+def stripe_line_md(config, total):
+    """One plain line offering the Stripe way to pay (card, wallets,
+    Cash App, Klarna, bank/ACH), or "" when not configured — then
+    the invoice looks exactly as it did before Stripe."""
+    link = stripe_link(config, total)
+    if not link:
+        return ""
+    return ("Or pay by card, Apple Pay, Google Pay, Cash App, "
+            f"Klarna, or bank (ACH) here: {link}")
+
+
+def stripe_line_html(config, total):
+    link = stripe_link(config, total)
+    if not link:
+        return ""
+    return ('<p>Or pay by card, Apple Pay, Google Pay, Cash App, '
+            f'Klarna, or bank (ACH) here: '
+            f'<a href="{html_lib.escape(link)}">{html_lib.escape(link)}</a></p>\n')
 
 
 def delivered_url(config, business):
@@ -236,6 +272,12 @@ def build_invoice(business, config=None, date=None, build_usd=None,
     updates_md = f"\n{updates_line}\n" if updates_line else ""
     updates_html = (f"<p>{html_lib.escape(updates_line)}</p>\n"
                     if updates_line else "")
+    # Both ways to pay, plainly, when her Stripe links are in config:
+    # her exact PayPal block first, then the Stripe line. Empty
+    # config = no Stripe line, invoice unchanged.
+    stripe_line = stripe_line_md(config, total)
+    stripe_md = f"\n{stripe_line}\n" if stripe_line else ""
+    stripe_html = stripe_line_html(config, total)
     md = f"""# INVOICE {number}
 
 **From:** Jessica John-Nwankwo — Riverside, CA
@@ -258,7 +300,7 @@ jessicajohnnwankwo@gmail.com
 ## How to pay
 
 {payment_block_md(total, reference, link)}
-{live_md}{updates_md}
+{stripe_md}{live_md}{updates_md}
 Thank you for your business — Jessica
 """
 
@@ -293,7 +335,7 @@ jessicajohnnwankwo@gmail.com</p>
 <tr class="total"><td colspan="3">Total due</td><td>${total}</td></tr>
 </table>
 <div class="pay">{payment_block_html(total, reference, link)}</div>
-{live_html}{updates_html}<p>Thank you for your business — Jessica</p>
+{stripe_html}{live_html}{updates_html}<p>Thank you for your business — Jessica</p>
 </body></html>
 """
     with open(md_path, "w", encoding="utf-8") as f:

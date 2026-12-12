@@ -5,11 +5,15 @@ clients actually get the website once they are paid." This module is
 that guarantee, as far as free automation honestly goes:
 
   1. PAYMENT: automatic since Dec 12 — paypal_watch.py checks
-     PayPal's own records (free Transaction Search API) hourly and in
-     the daily run; a confident match marks paid and delivers with no
-     human tap, an ambiguous one flags for Jessica. It needs her
-     PayPal keys in the repo secrets (ACTIVATION.md); until then, or
-     for a flagged payment she identifies, one command records it:
+     PayPal's own records (free Transaction Search API) and
+     stripe_watch.py checks Stripe's (card/wallet/Cash App/Klarna/
+     bank-ACH Payment Links on the invoice), hourly and in the
+     daily run; a confident match from either marks paid and
+     delivers with no human tap, an ambiguous one flags for
+     Jessica. They share one payments log, so paying once by
+     either route delivers exactly once. Each needs her keys in
+     the repo secrets (ACTIVATION.md); until then, or for a flagged
+     payment she identifies, one command records it:
          python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
      That manual path is the fallback, not the normal path.
   2. DELIVERY (same run, automatic): the preview is turned into the
@@ -46,7 +50,7 @@ sys.path.insert(0, BASE)
 import maintenance  # noqa: E402
 import tracker  # noqa: E402
 from invoice import build_invoice, invoice_exists, payment_block_md, \
-    pay_link  # noqa: E402
+    pay_link, stripe_line_md  # noqa: E402
 from pitch_with_site import load_config  # noqa: E402
 from preview import build_preview, slugify  # noqa: E402
 import preview as preview_mod  # noqa: E402
@@ -214,6 +218,8 @@ def maintenance_run(config=None, date=None):
             client_email=row.get("email") or "")
         link = pay_link(config.get("paypal_me"), total)
         reference = f"{name} — monthly website maintenance"
+        stripe_line = stripe_line_md(config, total)
+        stripe_md = f"\n{stripe_line}\n" if stripe_line else ""
         os.makedirs(DRAFTS_DIR, exist_ok=True)
         slug = slugify(name)
         draft_path = os.path.join(
@@ -227,7 +233,7 @@ Your monthly website maintenance is due. Your site is hosted, checked
 and kept up to date for you.
 
 {payment_block_md(total, reference, link)}
-
+{stripe_md}
 Website updates are included in your maintenance — request changes
 anytime here: {maintenance.request_link(config, name)}
 

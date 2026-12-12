@@ -20,6 +20,12 @@ same loop rebuilt for $0, to Jessica's exact specs:
   ```
 
   ("Pay online here" links to paypal.me/CJohnNwankwo/<amount>.)
+  When her Stripe Payment Links are in config
+  (`stripe_payment_link_350` / `stripe_payment_link_50`), every
+  invoice ALSO offers both ways to pay, plainly: "Or pay by card,
+  Apple Pay, Google Pay, Cash App, Klarna, or bank (ACH) here:
+  <link>". Her exact PayPal block stays unchanged; empty links =
+  invoices look exactly as before.
 - **Automatic payment-to-delivery (Dec 12):** the first invoice
   carries one plain line — "Once your payment clears, your finished
   website goes live here: <their delivered URL>" — so the client
@@ -28,8 +34,13 @@ same loop rebuilt for $0, to Jessica's exact specs:
   and in the daily run; a confident match marks paid and publishes
   the finished site (sales section stripped) with no human tap and
   no post-payment email. Ambiguous payments flag in the review
-  queue, never guessed. Then maintenance runs monthly: health check
-  + $50 invoice draft. Needs Jessica's two PayPal keys in the repo
+  queue, never guessed. `stripe_watch.py` does the same for Stripe
+  payments (sessions + payment intents + charges, merged so one
+  payment counts once), sharing one payments log with the PayPal
+  watcher — paying once by either route delivers exactly once, a
+  second $350 by the other route flags as already-paid. Then
+  maintenance runs monthly: health check + $50 invoice draft.
+  Needs Jessica's PayPal keys and/or Stripe secret key in the repo
   secrets (ACTIVATION.md) — built, not switched on until she adds
   them; manual mark-paid is the fallback until then.
 - **Maintenance includes website updates (Dec 12):** the $50/month
@@ -69,7 +80,10 @@ same loop rebuilt for $0, to Jessica's exact specs:
    checked before it reaches Jessica: business name matches the
    tracker, no placeholder text, price exactly $300 + $50/month
    wherever money appears, invoice block exact with
-   PayPal.me/CJohnNwankwo and the right amount/reference, preview link
+   PayPal.me/CJohnNwankwo and the right amount/reference, Stripe
+   link exact for that amount when configured (a wrong or
+   unconfigured Stripe link flags; pitches never carry a payment
+   link), preview link
    real-or-absent (never fake), recipient email exists/well-formed/
    matches the tracker, not already pitched/closed/opted out, no
    invented reviews/ratings/claims, sane length, no duplicated
@@ -83,9 +97,10 @@ same loop rebuilt for $0, to Jessica's exact specs:
    block above, plus the finished-site line with the client's
    delivered URL. The auto-checker requires that line with the
    correct URL.
-7. **Deliver** (`paypal_watch.py` + `delivery.py`) — the watcher sees
-   the payment in PayPal's records and, on a confident match ($350 +
-   payer email/name, or one client waiting on that invoice), marks
+7. **Deliver** (`paypal_watch.py` + `stripe_watch.py` +
+   `delivery.py`) — a watcher sees the payment in PayPal's or
+   Stripe's records and, on a confident match ($350 + payer
+   email/name, or one client waiting on that invoice), marks
    paid and publishes the finished site at the URL the client
    already has. Same amount with several clients waiting and no
    email match = flagged in the review queue, never guessed; a
@@ -165,17 +180,45 @@ PayPal.me itself has no webhook, but PayPal's Transaction Search API
 is free: `paypal_watch.py` reads her own transaction records hourly
 (Sun-Fri) and in the daily run, matches $350 / $50 payments to
 waiting clients, and delivers automatically on a confident match.
-It needs a free PayPal developer app's Client ID + Secret in the
-GitHub repo secrets — Jessica's one step, click-by-click in
-ACTIVATION.md. Until she does it the watcher skips cleanly and
-manual mark-paid (`delivery.py --mark-paid ...`) is the fallback.
-Honest edges: PayPal's records can lag a payment by minutes to a
-few hours, so "goes live" means within about an hour of the hourly
-check seeing it, not the same second; an ambiguous payment waits
-for her eyes instead of being guessed; PayPal takes a fee on
-goods-and-services payments, so what lands is a little under
-$350 / $50 (the watcher matches the gross $350 / $50 the client
-sent).
+`stripe_watch.py` does the same with Stripe's records for clients
+who pay by card/wallet/Cash App/Klarna/bank at the Payment Links on
+the invoice. They share one payments log, so paying once by either
+route delivers exactly once. Each needs her keys in the GitHub repo
+secrets (PayPal Client ID + Secret; Stripe secret key) — her setup
+steps, click-by-click in ACTIVATION.md. Until she does them each
+watcher skips cleanly and manual mark-paid
+(`delivery.py --mark-paid ...`) is the fallback. Honest edges:
+PayPal's records can lag a payment by minutes to a few hours, and
+bank/ACH payments only count once Stripe reports them succeeded
+(ACH can take a few business days to clear), so "goes live" means
+within about an hour of the hourly check seeing a cleared payment,
+not the same second; an ambiguous payment waits for her eyes
+instead of being guessed; both processors take a fee, so what
+lands is a little under $350 / $50 (the watchers match the gross
+$350 / $50 the client sent).
+
+**Stripe fees, honest math (Dec 12 ask: all payment methods,
+really small fee).** Stripe has no setup fee and no monthly fee —
+she only pays when a client pays. Wise would not set up for this
+because Wise is a money-transfer / multi-currency account, not a
+card checkout clients pay through. With Stripe Payment Links on
+the invoice, clients can pay by card, Apple Pay, Google Pay,
+Cash App, Klarna, or US bank account (ACH):
+- Cards / Apple Pay / Google Pay: **2.9% + 30c**. $350 → $10.45
+  fee, she keeps **$339.55**. $50 → $1.75 fee, keeps **$48.25**.
+- US bank / ACH: **0.8%, capped at $5** — the really-small-fee
+  route. $350 → $2.80 fee, keeps **$347.20**. $50 → 40c fee,
+  keeps **$49.60**.
+- Nobody legit offers all card methods near 1%: the card networks
+  and issuing banks take roughly that much underneath before any
+  processor's cut, so a ~1% all-cards offer would lose money on
+  every payment. ACH is cheap because it skips the card networks.
+  (Cash App / Klarna carry their own Stripe rates in that same
+  card-like range; the invoice just offers the choice.)
+- Payouts to her bank typically land about 2 business days after
+  a card payment (first payout can take longer while Stripe
+  verifies the account); card payments can also be disputed by
+  the client, which is a real risk ACH mostly avoids.
 
 **None of this guarantees a sale.** Her own record on cold outreach
 is 97 emails, 0 replies. A preview site is a stronger pitch, but
@@ -195,11 +238,16 @@ owners still have to say yes and pay. This pack makes the *work*
 - `tracker.py` — lead + client tracker CSV (outcomes, paid, delivered,
   maintenance schedule). Never invents an outcome.
 - `invoice.py` — $350 first invoice / $50 monthly, exact payment
-  block, finished-site line with the client's delivered URL.
+  block, Stripe both-ways-to-pay line when her Payment Links are
+  configured, finished-site line with the client's delivered URL.
 - `paypal_watch.py` — automatic payment-to-delivery: free PayPal
   Transaction Search, confident match delivers, ambiguous flags,
   no keys = clean skip. `payments_log.json` records handled
-  transaction IDs so nothing double-delivers.
+  transaction IDs (with source) so nothing double-delivers.
+- `stripe_watch.py` — the same for Stripe: sessions + payment
+  intents + charges merged by payment intent, confident match
+  delivers via the shared handler/log, ambiguous flags, no
+  `STRIPE_SECRET_KEY` = clean skip.
 - `delivery.py` — final site + delivery draft (automatic via the
   watcher, or manual mark-paid fallback); monthly maintenance
   invoices + health checks. Delivered sites carry the
@@ -214,7 +262,8 @@ owners still have to say yes and pay. This pack makes the *work*
   and opens the GitHub issue the hourly job applies.
 - `autopilot.py` — the daily run + review queue + honest report.
 - `config.json` — target/minimum/no-maximum, 1,800 target, $300 + $50,
-  PayPal.me/CJohnNwankwo, hosting URLs (empty until published).
+  PayPal.me/CJohnNwankwo, Stripe Payment Links (empty until she
+  creates them), hosting URLs.
 - `hosting.md` — free hosting for previews and delivered sites.
 - `.github/workflows/daily.yml` — daily Sun-Fri 6 AM PT run plus an
   hourly Sun-Fri check job (payments + maintenance updates,
@@ -229,8 +278,9 @@ python autopilot.py --run                   # build + draft + auto-check + repor
 # open drafts/REVIEW-QUEUE-<date>.md: batch-approve the PASSED set in
 # one decision, read only the FLAGGED ones, send what you approve
 python paypal_watch.py
-#   ^ one payment check now (also runs hourly + daily on GitHub);
-#     skips cleanly until her PayPal keys are in the repo secrets
+python stripe_watch.py
+#   ^ one payment check each now (also run hourly + daily on
+#     GitHub); each skips cleanly until her keys are in the secrets
 python maintenance.py --poll-issues --queue
 #   ^ apply waiting maintenance change requests now (also hourly on
 #     GitHub); skips cleanly until the worker form is deployed
@@ -283,3 +333,19 @@ python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
   invoice updates line present with the client's request link,
   auto-checker passes it and catches a wrong/missing link, exact
   payment block unchanged; delivered site carries the request link.
+- Dec 12 Stripe payments: **154/154 tests pass** (135 before + 19
+  new in `tests/test_stripe_payments.py`, mocked Stripe, no
+  network): confident $350 session match publishes the finished
+  site; one payment seen as session + intent + charge acts once;
+  succeeded ACH intent delivers; ambiguous flags with the site
+  untouched; no secret key skips without touching the network;
+  wrong amount, unpaid session, processing intent and fully
+  refunded charge ignored; PayPal-then-Stripe and
+  Stripe-then-PayPal each deliver exactly once with the second
+  $350 flagged already-paid; same Stripe payment re-seen is
+  already_seen; $50 maintenance recorded via Stripe; invoices
+  offer both ways to pay with the exact PayPal block unchanged
+  when Stripe links are configured and carry no Stripe line when
+  they are not; auto-checker passes the exact link and catches
+  wrong, missing and unconfigured Stripe links; a pitch carrying
+  a Stripe link flags.
