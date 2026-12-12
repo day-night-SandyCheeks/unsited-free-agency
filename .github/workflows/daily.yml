@@ -1,0 +1,37 @@
+name: Website agency daily
+
+# Daily autopilot: build previews -> pitch drafts -> follow-ups ->
+# invoices -> paid deliveries -> monthly maintenance -> report.
+# DRAFTS ONLY. This workflow never sends an email, a message, or a call.
+# Every draft is auto-checked (autocheck.py); Jessica batch-approves the
+# PASSED set, reads only FLAGGED drafts, and sends everything herself.
+# The pack is standalone: this folder IS the repo root.
+on:
+  schedule:
+    - cron: "0 14 * * 0,1,2,3,4,5"   # 6:00 AM PT, Sun-Fri (not Sabbath)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find new no-website businesses (free, Overpass)
+        run: python finder.py --region inland-empire || true
+      - name: Run autopilot (drafts only, target 300/day, minimum 5/day, no maximum)
+        run: python autopilot.py --run
+      - name: Tests
+        run: python -m unittest discover -s tests -q
+      - name: Commit list, tracker, previews, drafts, invoices, deliveries
+        run: |
+          git config user.name "website-agency"
+          git config user.email "website-agency@local"
+          git add businesses.csv tracker.csv previews drafts invoices delivered daily-reports || true
+          git diff --cached --quiet || git commit -m "Daily website agency run"
+          git push || true
