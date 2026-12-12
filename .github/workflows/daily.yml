@@ -6,17 +6,35 @@ name: Website agency daily
 # Every draft is auto-checked (autocheck.py); Jessica batch-approves the
 # PASSED set, reads only FLAGGED drafts, and sends everything herself.
 # The pack is standalone: this folder IS the repo root.
+#
+# Hourly payment check (payment-check job): paypal_watch.py checks
+# PayPal's own records; a confident client payment marks paid and
+# publishes the finished site automatically (the client already has
+# the link from their invoice). Ambiguous payments flag in the review
+# queue, never guessed. Needs repo secrets PAYPAL_CLIENT_ID and
+# PAYPAL_CLIENT_SECRET (see ACTIVATION.md) — until Jessica adds them
+# the watcher skips cleanly and manual mark-paid is the fallback.
 on:
   schedule:
     - cron: "0 14 * * 0,1,2,3,4,5"   # 6:00 AM PT, Sun-Fri (not Sabbath)
+    - cron: "0 * * * 0,1,2,3,4,5"    # hourly payment check, Sun-Fri
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Daily and hourly runs commit to the same repo; never overlap them.
+concurrency:
+  group: website-agency
+  cancel-in-progress: false
+
 jobs:
   daily:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 14 * * 0,1,2,3,4,5'
     runs-on: ubuntu-latest
+    env:
+      PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+      PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,11 +45,45 @@ jobs:
       - name: Run autopilot (drafts only, target 300/day, minimum 5/day, no maximum)
         run: python autopilot.py --run
       - name: Tests
+        env:
+          # Tests must never touch the real PayPal API.
+          PAYPAL_CLIENT_ID: ""
+          PAYPAL_CLIENT_SECRET: ""
         run: python -m unittest discover -s tests -q
       - name: Commit list, tracker, previews, drafts, invoices, deliveries
         run: |
           git config user.name "website-agency"
           git config user.email "website-agency@local"
-          git add businesses.csv tracker.csv previews drafts invoices delivered daily-reports || true
+          git add businesses.csv tracker.csv previews drafts invoices delivered daily-reports payments_log.json || true
           git diff --cached --quiet || git commit -m "Daily website agency run"
+          git push || true
+
+  payment-check:
+    if: github.event.schedule == '0 * * * 0,1,2,3,4,5'
+    runs-on: ubuntu-latest
+    env:
+      PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+      PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check PayPal for client payments (auto-deliver confident matches)
+        run: |
+          # Sabbath guard (PT): no work Fri 7 PM - Sat 7 PM. The cron
+          # already skips Saturday UTC; this catches the PT edges.
+          dow=$(TZ=America/Los_Angeles date +%u)   # 1=Mon .. 7=Sun
+          hour=$(TZ=America/Los_Angeles date +%H)
+          if { [ "$dow" = "5" ] && [ "$hour" -ge 19 ]; } || { [ "$dow" = "6" ] && [ "$hour" -lt 19 ]; }; then
+            echo "Sabbath — payment check rests."
+            exit 0
+          fi
+          python paypal_watch.py
+      - name: Commit tracker, delivered sites, flags, payments log
+        run: |
+          git config user.name "website-agency"
+          git config user.email "website-agency@local"
+          git add tracker.csv delivered drafts payments_log.json || true
+          git diff --cached --quiet || git commit -m "Payment check"
           git push || true
