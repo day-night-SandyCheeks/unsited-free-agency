@@ -7,21 +7,33 @@ name: Website agency daily
 # PASSED set, reads only FLAGGED drafts, and sends everything herself.
 # The pack is standalone: this folder IS the repo root.
 #
-# Hourly payment check (payment-check job): paypal_watch.py checks
-# PayPal's own records; a confident client payment marks paid and
-# publishes the finished site automatically (the client already has
-# the link from their invoice). Ambiguous payments flag in the review
-# queue, never guessed. Needs repo secrets PAYPAL_CLIENT_ID and
-# PAYPAL_CLIENT_SECRET (see ACTIVATION.md) — until Jessica adds them
-# the watcher skips cleanly and manual mark-paid is the fallback.
+# Hourly check (hourly-check job), two automatic loops:
+#  1. Payments: paypal_watch.py checks PayPal's own records; a
+#     confident client payment marks paid and publishes the finished
+#     site automatically (the client already has the link from their
+#     invoice). Ambiguous payments flag in the review queue, never
+#     guessed. Needs repo secrets PAYPAL_CLIENT_ID and
+#     PAYPAL_CLIENT_SECRET (see ACTIVATION.md) — until Jessica adds
+#     them the watcher skips cleanly and manual mark-paid is the
+#     fallback.
+#  2. Maintenance updates: maintenance.py polls GitHub issues
+#     labelled maintenance-request (opened by the free Cloudflare
+#     Worker form on each delivered site — worker/ in this pack) and
+#     applies common website changes for active clients, publishing
+#     automatically and commenting/closing the issue. Anything
+#     unusual flags in the review queue and changes nothing. Also
+#     processes the maintenance_requests.json fallback queue. Uses
+#     the Actions-provided GITHUB_TOKEN; until the worker is
+#     deployed there are simply no issues to poll.
 on:
   schedule:
     - cron: "0 14 * * 0,1,2,3,4,5"   # 6:00 AM PT, Sun-Fri (not Sabbath)
-    - cron: "0 * * * 0,1,2,3,4,5"    # hourly payment check, Sun-Fri
+    - cron: "0 * * * 0,1,2,3,4,5"    # hourly check, Sun-Fri
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write   # hourly maintenance poll comments/closes issues
 
 # Daily and hourly runs commit to the same repo; never overlap them.
 concurrency:
@@ -55,37 +67,39 @@ jobs:
         run: |
           git config user.name "website-agency"
           git config user.email "website-agency@local"
-          git add businesses.csv tracker.csv previews drafts invoices delivered daily-reports payments_log.json || true
+          git add businesses.csv tracker.csv previews drafts invoices delivered daily-reports payments_log.json maintenance_log.json maintenance_requests.json || true
           git diff --cached --quiet || git commit -m "Daily website agency run"
           git push || true
 
-  payment-check:
+  hourly-check:
     if: github.event.schedule == '0 * * * 0,1,2,3,4,5'
     runs-on: ubuntu-latest
     timeout-minutes: 10   # hard cap: hourly check never piles up
     env:
       PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
       PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check PayPal for client payments (auto-deliver confident matches)
+      - name: Check payments + maintenance requests (auto-deliver, auto-update)
         run: |
           # Sabbath guard (PT): no work Fri 7 PM - Sat 7 PM. The cron
           # already skips Saturday UTC; this catches the PT edges.
           dow=$(TZ=America/Los_Angeles date +%u)   # 1=Mon .. 7=Sun
           hour=$(TZ=America/Los_Angeles date +%H)
           if { [ "$dow" = "5" ] && [ "$hour" -ge 19 ]; } || { [ "$dow" = "6" ] && [ "$hour" -lt 19 ]; }; then
-            echo "Sabbath — payment check rests."
+            echo "Sabbath — hourly check rests."
             exit 0
           fi
           python paypal_watch.py
-      - name: Commit tracker, delivered sites, flags, payments log
+          python maintenance.py --poll-issues --queue
+      - name: Commit tracker, delivered sites, flags, logs
         run: |
           git config user.name "website-agency"
           git config user.email "website-agency@local"
-          git add tracker.csv delivered drafts payments_log.json || true
-          git diff --cached --quiet || git commit -m "Payment check"
+          git add tracker.csv delivered drafts payments_log.json maintenance_log.json maintenance_requests.json || true
+          git diff --cached --quiet || git commit -m "Hourly check: payments + maintenance updates"
           git push || true
