@@ -8,14 +8,17 @@ name: Website agency daily
 # The pack is standalone: this folder IS the repo root.
 #
 # Hourly check (hourly-check job), two automatic loops:
-#  1. Payments: paypal_watch.py checks PayPal's own records; a
-#     confident client payment marks paid and publishes the finished
-#     site automatically (the client already has the link from their
-#     invoice). Ambiguous payments flag in the review queue, never
-#     guessed. Needs repo secrets PAYPAL_CLIENT_ID and
-#     PAYPAL_CLIENT_SECRET (see ACTIVATION.md) — until Jessica adds
-#     them the watcher skips cleanly and manual mark-paid is the
-#     fallback.
+#  1. Payments: paypal_watch.py checks PayPal's own records and
+#     stripe_watch.py checks Stripe's (card/wallet/Cash App/Klarna/
+#     bank-ACH Payment Links on each invoice); a confident client
+#     payment from either marks paid and publishes the finished
+#     site automatically (the client already has the link from
+#     their invoice). They share one payments log, so paying once
+#     by either route delivers exactly once. Ambiguous payments
+#     flag in the review queue, never guessed. Needs repo secrets
+#     PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET and STRIPE_SECRET_KEY
+#     (see ACTIVATION.md) — until Jessica adds them each watcher
+#     skips cleanly and manual mark-paid is the fallback.
 #  2. Maintenance updates: maintenance.py polls GitHub issues
 #     labelled maintenance-request (opened by the free Cloudflare
 #     Worker form on each delivered site — worker/ in this pack) and
@@ -48,6 +51,7 @@ jobs:
     env:
       PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
       PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,9 +63,10 @@ jobs:
         run: python autopilot.py --run
       - name: Tests
         env:
-          # Tests must never touch the real PayPal API.
+          # Tests must never touch the real PayPal/Stripe APIs.
           PAYPAL_CLIENT_ID: ""
           PAYPAL_CLIENT_SECRET: ""
+          STRIPE_SECRET_KEY: ""
         run: python -m unittest discover -s tests -q
       - name: Commit list, tracker, previews, drafts, invoices, deliveries
         run: |
@@ -78,6 +83,7 @@ jobs:
     env:
       PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
       PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -95,6 +101,7 @@ jobs:
             exit 0
           fi
           python paypal_watch.py
+          python stripe_watch.py
           python maintenance.py --poll-issues --queue
       - name: Commit tracker, delivered sites, flags, logs
         run: |
