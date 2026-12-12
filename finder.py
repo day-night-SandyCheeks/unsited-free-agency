@@ -71,6 +71,17 @@ REGIONS = {
 DEFAULT_REGION = "inland-empire"
 TILE_DEGREES = 0.15  # ~16 km tiles; keeps each Overpass query small
 
+# Hard time limits — the daily run must NEVER hang on Overpass.
+# (Live run #2 stalled ~50 min: 15 tiles x 3 mirrors x a 100s socket
+# timeout, and a slow-drip response resets a socket timeout forever,
+# so no single limit ever fired.) Three layers now: a per-attempt
+# timeout, at most 2 attempts per tile with backoff, and an overall
+# budget after which the finder keeps what it found and exits 0.
+REQUEST_TIMEOUT_SECONDS = 30    # per attempt (connect + read)
+MAX_ATTEMPTS_PER_TILE = 2       # mirrors tried per tile, then skip tile
+BUDGET_SECONDS = 8 * 60         # whole finder run, then stop cleanly
+MAX_RESPONSE_BYTES = 32 * 1024 * 1024
+
 # Business types worth a website. OSM tag values by key.
 TAG_VALUES = {
     "shop": ["restaurant", "cafe", "fast_food", "bakery", "hairdresser",
@@ -192,43 +203,96 @@ def _overpass_query(bbox):
         parts.append(f'node["{key}"~"^({pattern})$"]({s},{w},{n},{e});')
         parts.append(f'way["{key}"~"^({pattern})$"]({s},{w},{n},{e});')
     # No `out tags 200` cap: return everything the tile has.
-    return "[out:json][timeout:90];(" + "".join(parts) + ");out tags;"
+    # Server-side timeout stays under our per-attempt client timeout.
+    return "[out:json][timeout:25];(" + "".join(parts) + ");out tags;"
 
 
-def fetch_overpass(bbox, pause_seconds=1.0):
+def _read_capped(resp, deadline):
+    """Read a response in chunks, enforcing a wall-clock deadline.
+
+    A plain resp.read() with a socket timeout never times out on a
+    slow-drip response (each trickled chunk resets the socket timer).
+    Checking the deadline between chunks is what actually stops it.
+    """
+    chunks, total = [], 0
+    while True:
+        if time.monotonic() > deadline:
+            raise TimeoutError("response still dripping at the deadline")
+        chunk = resp.read(65536)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > MAX_RESPONSE_BYTES:
+            raise ValueError("Overpass response too large")
+        chunks.append(chunk)
+    return b"".join(chunks).decode("utf-8", "replace")
+
+
+def fetch_overpass(bbox, pause_seconds=1.0, budget_seconds=BUDGET_SECONDS,
+                   request_timeout=REQUEST_TIMEOUT_SECONDS,
+                   max_attempts=MAX_ATTEMPTS_PER_TILE, urlopen=None):
     """Tile the bbox, query each tile, merge. Returns (rows, error_or_None).
 
-    Tries each mirror per tile. A tile that fails on every mirror is
-    logged in the error string and skipped — rows already gathered are
-    still returned. Never raises, never invents a business.
+    Hard limits, so this can never hang the daily run:
+      - each attempt gets at most `request_timeout` seconds, and never
+        more than the time left in the budget;
+      - at most `max_attempts` mirrors per tile, with backoff between;
+      - after `budget_seconds` total it stops, keeps every row already
+        found, logs why, and returns normally.
+    A tile that fails on every attempt is logged and skipped. Never
+    raises, never invents a business. `urlopen` is injectable for tests.
     """
+    urlopen = urlopen or urllib.request.urlopen
+    deadline = time.monotonic() + budget_seconds
     rows, errors = [], []
-    for tile in tiles_for_bbox(bbox):
+    tiles = tiles_for_bbox(bbox)
+    for i, tile in enumerate(tiles):
+        if time.monotonic() >= deadline:
+            msg = (f"finder time budget ({budget_seconds:g}s) reached "
+                   f"after {i}/{len(tiles)} tiles; keeping {len(rows)} "
+                   f"businesses already found and stopping")
+            print(msg)
+            errors.append(msg)
+            break
         query = _overpass_query(tile)
         body = urllib.parse.urlencode({"data": query}).encode()
         tile_rows, last_err = None, "no endpoint tried"
-        for url in OVERPASS_ENDPOINTS:
+        for attempt, url in enumerate(OVERPASS_ENDPOINTS[:max_attempts]):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                last_err = "finder time budget reached"
+                break
             try:
                 req = urllib.request.Request(
                     url, data=body, method="POST",
                     headers={"User-Agent": "unsited-free-finder/1.0"})
-                with urllib.request.urlopen(req, timeout=100) as r:
-                    raw = r.read().decode("utf-8", "replace")
+                with urlopen(req, timeout=min(request_timeout,
+                                              remaining)) as r:
+                    raw = _read_capped(r, deadline)
                 if raw.lstrip().startswith("<?xml") and "Error" in raw:
                     last_err = f"{url}: Overpass returned an error page"
-                    continue
-                tile_rows = parse_overpass(json.loads(raw))
-                break
+                else:
+                    tile_rows = parse_overpass(json.loads(raw))
+                    break
             except (urllib.error.URLError, TimeoutError, ValueError,
                     OSError) as exc:
                 last_err = f"{url}: {exc}"
-                continue
+            # Backoff before the next mirror, capped by the budget.
+            if attempt + 1 < max_attempts:
+                backoff = min(2.0 ** attempt,
+                              max(0.0, deadline - time.monotonic()))
+                if backoff:
+                    time.sleep(backoff)
         if tile_rows is None:
             errors.append(f"tile {tile}: {last_err}")
         else:
             rows.extend(tile_rows)
         if pause_seconds:
-            time.sleep(pause_seconds)  # be a polite shared-service user
+            # Be a polite shared-service user, within the budget.
+            pause = min(pause_seconds,
+                        max(0.0, deadline - time.monotonic()))
+            if pause:
+                time.sleep(pause)
     return rows, ("; ".join(errors) if errors else None)
 
 
@@ -310,6 +374,9 @@ def main():
                     help="south,west,north,east (overrides --region)")
     ap.add_argument("--import-csv", default="",
                     help="bulk CSV export to import (website rows dropped)")
+    ap.add_argument("--budget-seconds", type=float, default=BUDGET_SECONDS,
+                    help="hard time budget for the Overpass search; after "
+                         "it, keep what was found and exit 0")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--seed", action="store_true", help="add one by hand")
     ap.add_argument("--name", default="")
@@ -364,12 +431,17 @@ def main():
             ap.error("--bbox must be south,west,north,east")
     else:
         bbox = REGIONS[args.region or DEFAULT_REGION]
-    rows, err = fetch_overpass(bbox)
+    # Fail soft, always: Overpass down/slow/hanging must never stall or
+    # crash the daily run. Worst case we keep the existing list as-is.
+    try:
+        rows, err = fetch_overpass(bbox, budget_seconds=args.budget_seconds)
+    except Exception as exc:  # belt and braces; fetch should not raise
+        rows, err = [], f"unexpected finder error: {exc}"
     if err:
         print(f"Overpass problems: {err}")
     if not rows:
-        print("No businesses found. Use --seed / --import-csv, or retry "
-              "from a home IP / GitHub Actions (datacenter IPs get refused).")
+        print("No new businesses found this run; continuing with the "
+              f"existing list ({len(existing)} businesses).")
         return 0
     added = merge_new(existing, rows)
     if added:
