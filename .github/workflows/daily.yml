@@ -32,6 +32,7 @@ jobs:
   daily:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 14 * * 0,1,2,3,4,5'
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # hard cap: a hung step can never stall the day
     env:
       PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
       PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
@@ -61,6 +62,7 @@ jobs:
   payment-check:
     if: github.event.schedule == '0 * * * 0,1,2,3,4,5'
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # hard cap: hourly check never piles up
     env:
       PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
       PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
