@@ -22,7 +22,10 @@ Checks (each failure names its check):
                    link amount == Amount due == expected total,
                    Reference names the client; first invoice also
                    carries the finished-site line with the client's
-                   correct delivered URL (when hosting is configured)
+                   correct delivered URL (when hosting is configured);
+                   maintenance invoice carries the updates-included
+                   line with the client's correct request link (when
+                   the request form is configured)
   link             preview/delivered link is the real configured URL
                    for this business, or absent — never fake/broken
   recipient        To: email exists, is well-formed, and is the
@@ -288,8 +291,39 @@ def _check_invoice_block(item, text, config):
                     "invoice-block: finished-site line missing — the "
                     "first invoice must tell the client their site "
                     f"goes live at {expected_url} once payment clears")
+    # Maintenance invoice: updates are included and the client must
+    # be told where to ask. With the request form configured, the
+    # link must be this client's own; before that, the reply-by-
+    # email wording is the honest fallback.
+    if kind == "invoice" and invoice_kind == "maintenance" and name:
+        if "Website updates are included in your maintenance" \
+                not in text:
+            failures.append(
+                "invoice-block: updates-included line missing — the "
+                "maintenance invoice must tell the client website "
+                "updates are included and where to request them")
+        req_base = ((config or {}).get("maintenance_request_url")
+                    or "").strip()
+        if req_base:
+            sep = "&" if "?" in req_base else "?"
+            expected_req = (f"{req_base.rstrip('/')}{sep}"
+                            f"client={slugify(name)}")
+            if expected_req not in text:
+                failures.append(
+                    "invoice-block: request-changes link is wrong "
+                    f"or missing (expected {expected_req}) — the "
+                    f"client could not ask for their included "
+                    f"updates, or would ask on someone else's site")
     return failures
 
+
+def _request_url(config, slug):
+    """Client's change-request form URL, or "" in fallback mode."""
+    base = ((config or {}).get("maintenance_request_url") or "").strip()
+    if not base:
+        return ""
+    sep = "&" if "?" in base else "?"
+    return f"{base.rstrip('/')}{sep}client={slug}"
 
 def _check_links(item, text, config):
     kind = item.get("kind")
@@ -334,27 +368,45 @@ def _check_links(item, text, config):
             failures.append(
                 "link: delivery note contains a PayPal payment link — "
                 "the client already paid")
-        if expected is None and other_urls:
+        # Allowed besides the delivered link: this client's own
+        # change-request form link (updates included).
+        req = _request_url(config, slug)
+        allowed = {u for u in (expected, req) if u}
+        unexpected = [u for u in other_urls if u not in allowed]
+        if expected is None and unexpected:
             failures.append(
                 f"link: delivered hosting is not set up yet but the "
-                f"draft contains a link ({other_urls[0]}) — it would "
+                f"draft contains a link ({unexpected[0]}) — it would "
                 f"be fake or broken")
-        elif expected is not None and other_urls != [expected]:
+        elif expected is not None and expected not in other_urls:
             failures.append(
                 f"link: delivered-site link {other_urls} is not this "
                 f"client's site ({expected})")
+        elif unexpected:
+            failures.append(
+                f"link: unexpected link in delivery note: "
+                f"{unexpected[0]} (only the client's delivered-site "
+                f"and change-request links belong here)")
     elif kind in ("invoice", "maintenance"):
-        # The one non-PayPal link allowed: this client's own
-        # delivered-site URL on their first invoice.
+        # Non-PayPal links allowed: this client's own delivered-site
+        # URL (first invoice) and their change-request form link
+        # (maintenance). Nothing else.
         base = ((config or {}).get("delivered_base_url")
                 or "").rstrip("/")
-        allowed = f"{base}/{slug}/" if base else None
-        unexpected = [u for u in other_urls if u != allowed]
+        allowed = {f"{base}/{slug}/"} if base else set()
+        invoice_kind = item.get("invoice_kind") or (
+            "maintenance" if kind == "maintenance" else "build")
+        if invoice_kind == "maintenance":
+            req = _request_url(config, slug)
+            if req:
+                allowed.add(req)
+        unexpected = [u for u in other_urls if u not in allowed]
         if unexpected:
             failures.append(
                 f"link: unexpected link in invoice draft: "
-                f"{unexpected[0]} (only the PayPal link and the "
-                f"client's own delivered-site link belong here)")
+                f"{unexpected[0]} (only the PayPal link, the "
+                f"client's own delivered-site link, and their "
+                f"change-request link belong here)")
     return failures
 
 

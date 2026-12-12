@@ -32,6 +32,23 @@ same loop rebuilt for $0, to Jessica's exact specs:
   + $50 invoice draft. Needs Jessica's two PayPal keys in the repo
   secrets (ACTIVATION.md) — built, not switched on until she adds
   them; manual mark-paid is the fallback until then.
+- **Maintenance includes website updates (Dec 12):** the $50/month
+  updates the client's site to what they ask for, with no Phoenix in
+  the loop. The delivered site and the maintenance invoice carry a
+  "Request a website change" link to a free Cloudflare Worker form
+  (`worker/maintenance-form-worker.js`); the worker opens a GitHub
+  issue, the hourly job polls it, and `maintenance.py` applies
+  common changes by itself — hours, phone, address, email, wording,
+  brand color, photo, announcement banner, add/remove standard
+  sections (services, about, testimonials, gallery, contact) from
+  the client's own wording, explicit price changes — usually live
+  within about an hour. Anything unusual (free-text redesign,
+  unclear target, content the client didn't provide) flags in the
+  review queue with the exact reason and changes NOTHING; only
+  active maintenance clients ever get updates. Needs her one free
+  worker deploy (ACTIVATION.md) — built, not switched on until
+  then; until then the link is a prefilled email and requests can
+  drop into `maintenance_requests.json`, same engine.
 - **Completely free. Drafts only** — nothing here sends anything, ever.
   Every draft is auto-checked before it reaches Jessica (below); she
   batch-approves the passed set in one decision and reads only the
@@ -77,9 +94,15 @@ same loop rebuilt for $0, to Jessica's exact specs:
    re-runs are harmless. The daily run also clears any
    paid-not-delivered client. The auto-checker refuses a delivery
    draft with no payment recorded.
-8. **Maintain** (`delivery.py`) — each month a client comes due, the
-   $50 invoice + send-ready draft are prepared and the delivered site
-   is health-checked.
+8. **Maintain** (`delivery.py` + `maintenance.py`) — each month a
+   client comes due, the $50 invoice (updates-included line with
+   their change-request link) + send-ready draft are prepared and
+   the delivered site is health-checked. Between invoices, client
+   change requests apply automatically via the hourly job (above):
+   validated before publish (no placeholders, prices only move on
+   an explicit price change, contact info consistent, links
+   valid), atomic (one bad change flags the whole request, site
+   untouched), logged, never applied twice.
 9. **Report** — built / drafted / phone-only, target vs minimum vs
    actual, auto-check passed/flagged counts, and plainly what bound
    today.
@@ -179,15 +202,24 @@ owners still have to say yes and pay. This pack makes the *work*
   transaction IDs so nothing double-delivers.
 - `delivery.py` — final site + delivery draft (automatic via the
   watcher, or manual mark-paid fallback); monthly maintenance
-  invoices + health checks.
+  invoices + health checks. Delivered sites carry the
+  change-request link.
+- `maintenance.py` — maintenance website updates: structured
+  request -> rule-based edits -> validation -> publish, or flag
+  with the exact reason and publish nothing. Polls GitHub
+  maintenance-request issues hourly; queue-file fallback.
+  `maintenance_log.json` records every request/outcome.
+- `worker/maintenance-form-worker.js` — free Cloudflare Worker:
+  the client's change-request form; checks the shared form token
+  and opens the GitHub issue the hourly job applies.
 - `autopilot.py` — the daily run + review queue + honest report.
 - `config.json` — target/minimum/no-maximum, 1,800 target, $300 + $50,
   PayPal.me/CJohnNwankwo, hosting URLs (empty until published).
 - `hosting.md` — free hosting for previews and delivered sites.
 - `.github/workflows/daily.yml` — daily Sun-Fri 6 AM PT run plus an
-  hourly Sun-Fri payment-check job (Sabbath-guarded; public-repo
-  Actions minutes are free). This folder is the repo root; the pack
-  is standalone.
+  hourly Sun-Fri check job (payments + maintenance updates,
+  Sabbath-guarded; public-repo Actions minutes are free). This
+  folder is the repo root; the pack is standalone.
 
 ## Daily use
 
@@ -199,6 +231,9 @@ python autopilot.py --run                   # build + draft + auto-check + repor
 python paypal_watch.py
 #   ^ one payment check now (also runs hourly + daily on GitHub);
 #     skips cleanly until her PayPal keys are in the repo secrets
+python maintenance.py --poll-issues --queue
+#   ^ apply waiting maintenance change requests now (also hourly on
+#     GitHub); skips cleanly until the worker form is deployed
 python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
 #   ^ manual fallback only: flagged payment she identified, or
 #     before the keys are in
@@ -235,3 +270,16 @@ python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
   recorded; invoice finished-site line present with exact payment
   block unchanged, auto-checker catches a wrong or missing
   delivered URL.
+- Dec 12 maintenance updates: **135/135 tests pass** (105 before +
+  30 new in `tests/test_maintenance_updates.py`, mocked GitHub, no
+  network): every supported edit applies and publishes; free-text
+  redesign / missing find-text / testimonials without the client's
+  words / price touched without an explicit price change / one bad
+  change in a batch all flag and publish nothing; unknown and
+  non-paying slugs flag; placeholder validation blocks publish;
+  duplicate request and duplicate issue never apply twice; applied
+  issue is commented + closed, flagged issue commented and left
+  open; no token and no queue file skip cleanly; maintenance
+  invoice updates line present with the client's request link,
+  auto-checker passes it and catches a wrong/missing link, exact
+  payment block unchanged; delivered site carries the request link.

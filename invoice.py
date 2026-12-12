@@ -16,6 +16,12 @@ Fixed price (Dec 11): $300 website + $50/month maintenance. The first
 invoice is $350 (build + first month maintenance); each monthly
 maintenance invoice after that is $50 (kind="maintenance").
 
+The monthly maintenance invoice also carries one plain line:
+website updates are included, request changes anytime at the
+client's request link (the free Cloudflare Worker form once Jessica
+deploys it — config maintenance_request_url; until then the line
+says reply to the email). Her exact payment block is unchanged.
+
 The autopilot writes the first invoice automatically for any business
 marked closed, and a $50 invoice automatically when a client's monthly
 maintenance comes due. The first invoice also carries one plain line
@@ -136,6 +142,27 @@ def delivered_line_md(config, business):
             f"live here: {url}")
 
 
+def request_url(config, business):
+    """Client's maintenance change-request form URL, or "" until the
+    free Cloudflare Worker is deployed (fallback: reply by email)."""
+    base = ((config or {}).get("maintenance_request_url") or "").strip()
+    if not base:
+        return ""
+    sep = "&" if "?" in base else "?"
+    return f"{base.rstrip('/')}{sep}client={slugify(business)}"
+
+
+def updates_line_md(config, business):
+    """One plain line on the maintenance invoice: updates included."""
+    url = request_url(config, business)
+    if url:
+        return ("Website updates are included in your maintenance — "
+                f"request changes anytime here: {url}")
+    return ("Website updates are included in your maintenance — "
+            "reply to this email with the changes you'd like and "
+            "they'll be made for you.")
+
+
 def build_invoice(business, config=None, date=None, build_usd=None,
                   hosting_usd=None, maintenance_usd=None, kind="build",
                   reference=None, client_email="", client_address="",
@@ -202,6 +229,13 @@ def build_invoice(business, config=None, date=None, build_usd=None,
     live_md = f"\n{live_line}\n" if live_line else ""
     live_html = (f"<p>{html_lib.escape(live_line)}</p>\n"
                  if live_line else "")
+    # Maintenance invoice only: updates are included, here is where
+    # to ask. Exact payment block unchanged.
+    updates_line = updates_line_md(config, business) \
+        if kind == "maintenance" else ""
+    updates_md = f"\n{updates_line}\n" if updates_line else ""
+    updates_html = (f"<p>{html_lib.escape(updates_line)}</p>\n"
+                    if updates_line else "")
     md = f"""# INVOICE {number}
 
 **From:** Jessica John-Nwankwo — Riverside, CA
@@ -224,7 +258,7 @@ jessicajohnnwankwo@gmail.com
 ## How to pay
 
 {payment_block_md(total, reference, link)}
-{live_md}
+{live_md}{updates_md}
 Thank you for your business — Jessica
 """
 
@@ -259,7 +293,7 @@ jessicajohnnwankwo@gmail.com</p>
 <tr class="total"><td colspan="3">Total due</td><td>${total}</td></tr>
 </table>
 <div class="pay">{payment_block_html(total, reference, link)}</div>
-{live_html}<p>Thank you for your business — Jessica</p>
+{live_html}{updates_html}<p>Thank you for your business — Jessica</p>
 </body></html>
 """
     with open(md_path, "w", encoding="utf-8") as f:

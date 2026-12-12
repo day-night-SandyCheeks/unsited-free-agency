@@ -43,6 +43,7 @@ import sys
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
+import maintenance  # noqa: E402
 import tracker  # noqa: E402
 from invoice import build_invoice, invoice_exists, payment_block_md, \
     pay_link  # noqa: E402
@@ -110,6 +111,9 @@ def deliver(row, config=None, date=None):
     name = row.get("business", "")
     slug = slugify(name)
     final = final_site_html(_preview_html_for(row), name)
+    # Updates are included: the delivered site itself carries the
+    # change-request link (worker form, or prefilled email fallback).
+    final = maintenance.ensure_request_block(final, config, name)
     dest_dir = os.path.join(DELIVERED_DIR, slug)
     os.makedirs(dest_dir, exist_ok=True)
     site_path = os.path.join(dest_dir, "index.html")
@@ -141,8 +145,9 @@ Your $50/month maintenance is running: hosting, updates and small
 changes are handled for you, and I'll check the site every month.
 Your next maintenance invoice ($50) will come around {next_due}.
 
-Anything you'd like changed — hours, phone, wording — just reply to
-this email and I'll take care of it.
+Website updates are included in your maintenance — hours, phone,
+wording, colors, a banner, new sections. Request changes anytime
+here: {maintenance.request_link(config, name)}
 
 Thanks for your business,
 Jessica John-Nwankwo
@@ -223,8 +228,10 @@ and kept up to date for you.
 
 {payment_block_md(total, reference, link)}
 
-The full invoice is attached ({md_path}). Anything you'd like changed
-on the site this month, just reply and I'll take care of it.
+Website updates are included in your maintenance — request changes
+anytime here: {maintenance.request_link(config, name)}
+
+The full invoice is attached ({md_path}).
 
 Thank you,
 Jessica John-Nwankwo
