@@ -1,25 +1,32 @@
 """Find businesses with NO website — free sources only, no key, no account.
 
 Sources, in order of how much they can actually supply:
-  1. OpenStreetMap via the Overpass API (this file, --region / --bbox).
+  1. Overture Maps Places (default, --source overture/auto): free monthly
+     GeoParquet on public S3, queried in place with DuckDB (bbox pruning,
+     no account, no key). Fields include websites, phones, emails and
+     socials, so most kept rows are actually pitchable. Verified Dec 13:
+     Inland Empire bbox = 111,349 places, 25,079 with no website on
+     record, 5,095 of those with an email, 18,389 with a phone.
+  2. OpenStreetMap via the Overpass API (--source overpass, and the
+     automatic fallback when Overture is unavailable).
      Businesses are tagged shop=* / amenity=* / craft=* / office=* etc.
      Any business WITH a website tag is dropped. The query area is tiled
      so one run can cover a whole region instead of one neighbourhood,
      and there is no artificial result cap in the query.
-  2. CSV import (--import-csv) for a bulk export, e.g. Overture Maps
+  3. CSV import (--import-csv) for a bulk export, e.g. Overture Maps
      Places (free monthly GeoParquet on S3/Azure; fields include
      websites, phones, emails, socials, addresses). Export the slice you
      want to CSV (DuckDB / BigQuery public dataset), then import it here;
      rows with a website are filtered out, the rest deduped in.
-  3. Manual adds (--seed) from Google Maps.
+  4. Manual adds (--seed) from Google Maps.
 
 Honest limits (verified Dec 2026, see README "What 300/day really takes"):
-  - Overpass public instances are a shared free service: fair use is
-    roughly <10,000 queries/day and <1 GB/day per user, with load
-    shedding (HTTP 429) for heavy users. A tiled regional run is tens of
-    queries, well inside that — but the Dec 8 check found the main
-    endpoint refusing this VM's datacenter IP. From a home IP / GitHub
-    Actions it usually works; the finder logs failure, never fakes rows.
+  - Overpass public instances are a shared free service and, verified
+    Dec 13, currently unreliable: overpass-api.de was at capacity
+    (502, queue full), and private.coffee / its old kumi.systems name
+    mostly returned a backend socket error page. That is why every
+    tile failed in GitHub run #5 (Dec 12) and businesses.csv stayed
+    empty. Overpass is now only the fallback; Overture is primary.
   - "No website tag in OSM" is not proof of "no website". Some listed
     businesses will turn out to have one. Jessica's review catches that.
   - OSM rarely carries an email address. Most found rows will be
@@ -52,10 +59,17 @@ import urllib.request
 BASE = os.path.dirname(os.path.abspath(__file__))
 BUSINESSES_CSV = os.path.join(BASE, "businesses.csv")
 
+# Dec 13 verified: kumi.systems is private.coffee's old name and both
+# mostly serve a backend error page; overpass-api.de sheds load with
+# 502s. Order = most likely to answer first; fetch_overpass also
+# circuit-breaks any mirror that errors so it is not retried per tile.
+# (The old list + MAX_ATTEMPTS=2 meant private.coffee was NEVER tried.)
 OVERPASS_ENDPOINTS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+    "https://overpass-api.de/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
+    "https://z.overpass-api.de/api/interpreter",
 ]
 
 # Region presets: (south, west, north, east). Bigger region = more tiles
@@ -69,7 +83,7 @@ REGIONS = {
     "san-diego": (32.53, -117.30, 33.50, -116.90),
 }
 DEFAULT_REGION = "inland-empire"
-TILE_DEGREES = 0.15  # ~16 km tiles; keeps each Overpass query small
+TILE_DEGREES = 0.10  # ~11 km tiles; 0.15 deg tiles timed out (Dec 13)
 
 # Hard time limits — the daily run must NEVER hang on Overpass.
 # (Live run #2 stalled ~50 min: 15 tiles x 3 mirrors x a 100s socket
@@ -78,7 +92,7 @@ TILE_DEGREES = 0.15  # ~16 km tiles; keeps each Overpass query small
 # timeout, at most 2 attempts per tile with backoff, and an overall
 # budget after which the finder keeps what it found and exits 0.
 REQUEST_TIMEOUT_SECONDS = 30    # per attempt (connect + read)
-MAX_ATTEMPTS_PER_TILE = 2       # mirrors tried per tile, then skip tile
+MAX_ATTEMPTS_PER_TILE = 5       # mirrors tried per tile, then skip tile
 BUDGET_SECONDS = 8 * 60         # whole finder run, then stop cleanly
 MAX_RESPONSE_BYTES = 32 * 1024 * 1024
 
@@ -148,7 +162,9 @@ def _tags_to_business(tags, source):
     # Any website tag at all disqualifies it — no-website track only.
     if tags.get("website") or tags.get("contact:website") or tags.get("url"):
         return None
-    phone = (tags.get("phone") or tags.get("contact:phone") or "").strip()
+    phone = (tags.get("phone") or tags.get("contact:phone")
+             or tags.get("contact:mobile") or tags.get("mobile")
+             or "").strip()
     email = (tags.get("email") or tags.get("contact:email") or "").strip()
     if not phone and not email:
         return None  # unreachable either way; not a usable prospect
@@ -168,16 +184,39 @@ def _tags_to_business(tags, source):
         city=city, category=category, email=email,
         has_instagram="1" if "instagram" in socials else "",
         has_facebook="1" if "facebook" in socials else "",
-        source=source, notes="found by Overpass (OpenStreetMap)")
+        source=source,
+        notes=("found by Overpass (OpenStreetMap)"
+               + ("" if email else "; phone-only (no email)")))
 
 
-def parse_overpass(data):
-    """Overpass JSON -> business rows. Pure function, tested offline."""
+def parse_overpass(data, stats=None):
+    """Overpass JSON -> business rows. Pure function, tested offline.
+
+    If `stats` (a dict) is given, it is filled with scanned / rejected
+    counts so a run can say WHY the list is the size it is instead of
+    just printing 0 (Dec 13: the old log hid every rejection reason).
+    """
     rows = []
     for el in data.get("elements", []):
-        b = _tags_to_business(el.get("tags", {}), "overpass")
+        tags = el.get("tags", {})
+        if stats is not None:
+            stats["scanned"] = stats.get("scanned", 0) + 1
+            if not tags.get("name"):
+                stats["no_name"] = stats.get("no_name", 0) + 1
+            elif (tags.get("website") or tags.get("contact:website")
+                  or tags.get("url")):
+                stats["has_website"] = stats.get("has_website", 0) + 1
+        b = _tags_to_business(tags, "overpass")
         if b:
             rows.append(b)
+        elif stats is not None and tags.get("name") and not (
+                tags.get("website") or tags.get("contact:website")
+                or tags.get("url")):
+            stats["no_contact"] = stats.get("no_contact", 0) + 1
+    if stats is not None:
+        stats["kept"] = stats.get("kept", 0) + len(rows)
+        stats["kept_email"] = stats.get("kept_email", 0) + len(
+            contactable(rows))
     return rows
 
 
@@ -186,9 +225,9 @@ def tiles_for_bbox(bbox, tile=TILE_DEGREES):
     s, w, n, e = bbox
     tiles = []
     lat = s
-    while lat < n:
+    while lat < n - 1e-9:  # epsilon: no floating-point sliver tiles
         lon = w
-        while lon < e:
+        while lon < e - 1e-9:
             tiles.append((lat, lon, min(lat + tile, n), min(lon + tile, e)))
             lon += tile
         lat += tile
@@ -200,8 +239,7 @@ def _overpass_query(bbox):
     parts = []
     for key, values in TAG_VALUES.items():
         pattern = "|".join(values)
-        parts.append(f'node["{key}"~"^({pattern})$"]({s},{w},{n},{e});')
-        parts.append(f'way["{key}"~"^({pattern})$"]({s},{w},{n},{e});')
+        parts.append(f'nwr["{key}"~"^({pattern})$"]({s},{w},{n},{e});')
     # No `out tags 200` cap: return everything the tile has.
     # Server-side timeout stays under our per-attempt client timeout.
     return "[out:json][timeout:25];(" + "".join(parts) + ");out tags;"
@@ -244,7 +282,12 @@ def fetch_overpass(bbox, pause_seconds=1.0, budget_seconds=BUDGET_SECONDS,
     """
     urlopen = urlopen or urllib.request.urlopen
     deadline = time.monotonic() + budget_seconds
-    rows, errors = [], []
+    rows, errors, stats = [], [], {}
+    # Circuit breaker: a mirror that errors (backend error page, 502,
+    # timeout) is not retried on every tile — Dec 12 run #5 burned
+    # 4m43s re-asking two dead mirrors on all 14 tiles. If every
+    # mirror is down, stop and say so.
+    down = set()
     tiles = tiles_for_bbox(bbox)
     for i, tile in enumerate(tiles):
         if time.monotonic() >= deadline:
@@ -257,7 +300,15 @@ def fetch_overpass(bbox, pause_seconds=1.0, budget_seconds=BUDGET_SECONDS,
         query = _overpass_query(tile)
         body = urllib.parse.urlencode({"data": query}).encode()
         tile_rows, last_err = None, "no endpoint tried"
-        for attempt, url in enumerate(OVERPASS_ENDPOINTS[:max_attempts]):
+        # Rotate the starting mirror per tile so one slow mirror does
+        # not eat the first attempt of every tile.
+        order = [OVERPASS_ENDPOINTS[(i + k) % len(OVERPASS_ENDPOINTS)]
+                 for k in range(len(OVERPASS_ENDPOINTS))]
+        attempts = [u for u in order if u not in down][:max_attempts]
+        if not attempts:
+            errors.append("all Overpass mirrors down; stopping")
+            break
+        for attempt, url in enumerate(attempts):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 last_err = "finder time budget reached"
@@ -269,16 +320,24 @@ def fetch_overpass(bbox, pause_seconds=1.0, budget_seconds=BUDGET_SECONDS,
                 with urlopen(req, timeout=min(request_timeout,
                                               remaining)) as r:
                     raw = _read_capped(r, deadline)
-                if raw.lstrip().startswith("<?xml") and "Error" in raw:
-                    last_err = f"{url}: Overpass returned an error page"
+                if raw.lstrip().startswith("<") and "Error" in raw:
+                    # Keep the server's own words (Dec 13: "runtime
+                    # error: open64 ... osm3s_osm_base" = backend down)
+                    # instead of a generic "error page".
+                    import re as _re
+                    detail = _re.sub(r"<[^>]+>", " ", raw)
+                    detail = " ".join(detail.split())[-160:]
+                    last_err = f"{url}: {detail}"
+                    down.add(url)
                 else:
-                    tile_rows = parse_overpass(json.loads(raw))
+                    tile_rows = parse_overpass(json.loads(raw), stats)
                     break
             except (urllib.error.URLError, TimeoutError, ValueError,
                     OSError) as exc:
                 last_err = f"{url}: {exc}"
+                down.add(url)
             # Backoff before the next mirror, capped by the budget.
-            if attempt + 1 < max_attempts:
+            if attempt + 1 < len(attempts):
                 backoff = min(2.0 ** attempt,
                               max(0.0, deadline - time.monotonic()))
                 if backoff:
@@ -293,6 +352,15 @@ def fetch_overpass(bbox, pause_seconds=1.0, budget_seconds=BUDGET_SECONDS,
                         max(0.0, deadline - time.monotonic()))
             if pause:
                 time.sleep(pause)
+    if stats:
+        print(f"Overpass scanned {stats.get('scanned', 0)} places: "
+              f"{stats.get('has_website', 0)} had a website, "
+              f"{stats.get('no_contact', 0)} no phone/email, "
+              f"{stats.get('no_name', 0)} unnamed; kept "
+              f"{stats.get('kept', 0)} "
+              f"({stats.get('kept_email', 0)} with an email, "
+              f"{stats.get('kept', 0) - stats.get('kept_email', 0)} "
+              f"phone-only).")
     return rows, ("; ".join(errors) if errors else None)
 
 
@@ -339,18 +407,31 @@ def parse_import_csv(path):
     return rows
 
 
-def merge_new(existing, candidates):
-    """Append candidates not already present (dedupe: phone, then name+city)."""
+def merge_new(existing, candidates, limit=None):
+    """Append candidates not already present (dedupe: phone, then name+city).
+
+    `limit` caps how many NEW rows are added (candidates are expected
+    best-first, email rows first), so a daily run adds its 300 and the
+    next run continues down the same ordered list instead of re-adding
+    the same first 300 forever.
+    """
     seen_phones = {_norm_phone(r.get("phone")) for r in existing
                    if _norm_phone(r.get("phone"))}
+    seen_emails = {(r.get("email") or "").strip().lower()
+                   for r in existing if (r.get("email") or "").strip()}
     seen_names = {(r.get("name", "").strip().lower(),
                    r.get("city", "").strip().lower()) for r in existing}
     added = []
     for c in candidates:
+        if limit is not None and len(added) >= limit:
+            break
         phone = _norm_phone(c.get("phone"))
         key = (c.get("name", "").strip().lower(),
                c.get("city", "").strip().lower())
         if phone and phone in seen_phones:
+            continue
+        email = (c.get("email") or "").strip().lower()
+        if email and email in seen_emails:
             continue
         if key in seen_names:
             continue
@@ -358,8 +439,134 @@ def merge_new(existing, candidates):
         added.append(c)
         if phone:
             seen_phones.add(phone)
+        if email:
+            seen_emails.add(email)
         seen_names.add(key)
     return added
+
+
+# --- Overture Maps Places (primary source, Dec 13) -------------------
+# Free monthly GeoParquet on public S3; DuckDB reads only the row
+# groups overlapping the bbox. No account, no key, no rate limit like
+# Overpass. Needs `pip install duckdb` (the workflow does this); if
+# duckdb is missing the finder falls back to Overpass and says so.
+OVERTURE_CANDIDATES = 10000   # rows pulled per run, best-first
+OVERTURE_MIN_CONFIDENCE = 0.5
+# Not pitchable businesses (parks, ATMs, sites, infrastructure...).
+OVERTURE_EXCLUDE_CATEGORIES = [
+    "park", "historic_site", "atm", "cemetery", "school",
+    "primary_school", "secondary_school", "university", "college",
+    "government_office", "courthouse", "police_station",
+    "fire_station", "post_office", "library", "museum",
+    "public_transport_station", "parking", "gas_station",
+]
+
+
+def _overture_latest_release(urlopen=None):
+    """Newest release folder in the public bucket (they retire old ones)."""
+    import re as _re
+    urlopen = urlopen or urllib.request.urlopen
+    url = ("https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/"
+           "?list-type=2&prefix=release/&delimiter=/")
+    with urlopen(url, timeout=30) as r:
+        xml = r.read().decode("utf-8", "replace")
+    releases = _re.findall(r"<Prefix>release/([^<]+)/</Prefix>", xml)
+    if not releases:
+        raise ValueError("no Overture releases listed")
+    return sorted(releases)[-1]
+
+
+def fetch_overture(bbox, limit_candidates=OVERTURE_CANDIDATES,
+                   min_confidence=OVERTURE_MIN_CONFIDENCE):
+    """Overture Places in bbox -> (rows, error_or_None), email rows first.
+
+    Filters, all in SQL: no website on record, not permanently closed,
+    confidence >= min, pitchable category, has an email or a phone.
+    Never invents contact info; phone-only rows are flagged in notes.
+    """
+    try:
+        import duckdb
+    except ImportError:
+        return [], "duckdb not installed (pip install duckdb)"
+    s, w, n, e = bbox
+    try:
+        release = _overture_latest_release()
+        # Some environments export a proxy URL DuckDB cannot parse
+        # (userinfo in it). Clear it and pass host/port/creds as
+        # DuckDB settings instead; on GitHub runners there is no
+        # proxy and this is a no-op.
+        proxy = (os.environ.get("https_proxy")
+                 or os.environ.get("http_proxy") or "")
+        for k in list(os.environ):
+            if "proxy" in k.lower():
+                del os.environ[k]
+        con = duckdb.connect()
+        if proxy:
+            from urllib.parse import urlparse, unquote
+            parsed = urlparse(proxy)
+            if parsed.hostname:
+                con.execute("SET http_proxy=?",
+                            [f"{parsed.hostname}:{parsed.port}"])
+                if parsed.username:
+                    con.execute("SET http_proxy_username=?",
+                                [unquote(parsed.username)])
+                if parsed.password:
+                    con.execute("SET http_proxy_password=?",
+                                [unquote(parsed.password)])
+        con.execute("INSTALL httpfs; LOAD httpfs; "
+                    "SET s3_region='us-west-2';")
+        try:
+            con.execute("CREATE SECRET (TYPE s3, KEY_ID '', SECRET '', "
+                        "REGION 'us-west-2')")
+        except Exception:
+            pass  # anonymous read still works without the empty secret
+        path = (f"s3://overturemaps-us-west-2/release/{release}"
+                "/theme=places/type=place/*.parquet")
+        exclude = ",".join(f"'{c}'" for c in OVERTURE_EXCLUDE_CATEGORIES)
+        where = f"""
+            bbox.xmin BETWEEN {w} AND {e} AND bbox.xmax BETWEEN {w} AND {e}
+            AND bbox.ymin BETWEEN {s} AND {n} AND bbox.ymax BETWEEN {s} AND {n}
+            AND (websites IS NULL OR len(websites) = 0)
+            AND coalesce(operating_status, 'open') != 'permanently_closed'
+            AND confidence >= {min_confidence}
+            AND names.primary IS NOT NULL AND names.primary != ''
+            AND coalesce(basic_category, '') NOT IN ({exclude})
+            AND (len(coalesce(emails, [])) > 0
+                 OR len(coalesce(phones, [])) > 0)"""
+        total, with_email = con.execute(f"""
+            SELECT count(*),
+                   count(*) FILTER (WHERE len(coalesce(emails, [])) > 0)
+            FROM read_parquet('{path}') WHERE {where}""").fetchone()
+        print(f"Overture release {release}: {total} no-website, "
+              f"contactable businesses in region "
+              f"({with_email} with an email, {total - with_email} "
+              f"phone-only).")
+        records = con.execute(f"""
+            SELECT names.primary, basic_category,
+                   coalesce(phones[1], ''), coalesce(emails[1], ''),
+                   coalesce(addresses[1].freeform, ''),
+                   coalesce(addresses[1].locality, ''),
+                   coalesce(socials, [])
+            FROM read_parquet('{path}') WHERE {where}
+            ORDER BY (len(coalesce(emails, [])) > 0) DESC,
+                     confidence DESC
+            LIMIT {int(limit_candidates)}""").fetchall()
+    except Exception as exc:
+        return [], f"Overture failed: {exc}"
+    rows = []
+    for name, category, phone, email, address, city, socials in records:
+        socials_text = " ".join(socials or [])
+        rows.append(_blank_row(
+            name=name.strip(), phone=(phone or "").strip(),
+            email=(email or "").strip(), address=address or "",
+            city=city or "", category=category or "",
+            has_instagram="1" if "instagram" in socials_text else "",
+            has_facebook="1" if "facebook" in socials_text else "",
+            source="overture",
+            notes=("found by Overture Maps Places (no website on record)"
+                   + ("" if email else "; phone-only (no email)"))))
+    return rows, None
+
 
 
 def contactable(rows):
@@ -374,6 +581,12 @@ def main():
                     help="south,west,north,east (overrides --region)")
     ap.add_argument("--import-csv", default="",
                     help="bulk CSV export to import (website rows dropped)")
+    ap.add_argument("--source", choices=["auto", "overture", "overpass"],
+                    default="auto",
+                    help="auto = Overture first, Overpass fallback")
+    ap.add_argument("--limit", type=int, default=300,
+                    help="max NEW businesses added per run, email rows "
+                         "first (0 = no cap). Default 300 = daily target")
     ap.add_argument("--budget-seconds", type=float, default=BUDGET_SECONDS,
                     help="hard time budget for the Overpass search; after "
                          "it, keep what was found and exit 0")
@@ -431,23 +644,43 @@ def main():
             ap.error("--bbox must be south,west,north,east")
     else:
         bbox = REGIONS[args.region or DEFAULT_REGION]
-    # Fail soft, always: Overpass down/slow/hanging must never stall or
-    # crash the daily run. Worst case we keep the existing list as-is.
-    try:
-        rows, err = fetch_overpass(bbox, budget_seconds=args.budget_seconds)
-    except Exception as exc:  # belt and braces; fetch should not raise
-        rows, err = [], f"unexpected finder error: {exc}"
-    if err:
-        print(f"Overpass problems: {err}")
+    # Fail soft, always: a down source must never stall or crash the
+    # daily run. Worst case we keep the existing list as-is.
+    rows, source_used = [], ""
+    if args.source in ("auto", "overture"):
+        try:
+            rows, err = fetch_overture(bbox)
+        except Exception as exc:
+            rows, err = [], f"unexpected Overture error: {exc}"
+        if err:
+            print(f"Overture problems: {err}")
+        if rows:
+            source_used = "Overture"
+    if not rows and args.source in ("auto", "overpass"):
+        if args.source == "auto":
+            print("Falling back to Overpass (OpenStreetMap).")
+        try:
+            rows, err = fetch_overpass(
+                bbox, budget_seconds=args.budget_seconds)
+        except Exception as exc:
+            rows, err = [], f"unexpected finder error: {exc}"
+        if err:
+            print(f"Overpass problems: {err}")
+        if rows:
+            source_used = "Overpass"
     if not rows:
         print("No new businesses found this run; continuing with the "
               f"existing list ({len(existing)} businesses).")
         return 0
-    added = merge_new(existing, rows)
+    added = merge_new(existing, rows,
+                      limit=args.limit if args.limit > 0 else None)
     if added:
         save_businesses(existing)
-    print(f"Overpass found {len(rows)} no-website businesses; "
-          f"{len(added)} new. Total listed: {len(existing)} "
+    print(f"{source_used} found {len(rows)} no-website businesses; "
+          f"{len(added)} new added "
+          f"({len(contactable(added))} with an email, "
+          f"{len(added) - len(contactable(added))} phone-only). "
+          f"Total listed: {len(existing)} "
           f"({len(contactable(existing))} with an email).")
     return 0
 

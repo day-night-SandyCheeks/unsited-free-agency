@@ -2,7 +2,7 @@
 
 Live since Dec 12: repo https://github.com/day-night-SandyCheeks/unsited-free-agency
 (public), hosting https://day-night-sandycheeks.github.io/unsited-free-agency/
-(previews + delivered), daily run Sun-Fri 6 AM PT green, 154/154 tests
+(previews + delivered), daily run Sun-Fri 6:17 AM PT, 159/159 tests
 including the auto-checker, automatic payment-to-delivery (PayPal
 and Stripe), and maintenance website updates.
 Nothing here sends anything; Jessica approves and sends every pitch
@@ -173,9 +173,10 @@ nothing breaks.
    PAYMENT FLAGS), send what she approves, mark sent. Passing the
    auto-check never sends anything (bulk auto-sending cold email
    risks her Gmail account).
-2. **First businesses:** the workflow's finder tries Overpass
-   (Inland Empire) automatically. If it comes back empty, seed real
-   ones from Google Maps:
+2. **First businesses:** the workflow's finder pulls Overture Maps
+   Places (Inland Empire) automatically — 300 new a day, email rows
+   first; verified Dec 13 pool is 3,668 with an email. Overpass is
+   only the fallback. To seed one by hand from Google Maps:
    `python finder.py --seed --name "..." --phone "..." --email "..."`.
    Emails matter most — a pitch draft needs one.
 3. **Flagged payments only:** if the review queue flags a payment,

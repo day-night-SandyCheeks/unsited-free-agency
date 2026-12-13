@@ -67,8 +67,9 @@ same loop rebuilt for $0, to Jessica's exact specs:
 
 ## The daily loop
 
-1. **Find** (`finder.py`) — no-website businesses from OpenStreetMap /
-   Overpass (tiled regional queries, no result cap), a bulk CSV import
+1. **Find** (`finder.py`) — no-website businesses from Overture Maps
+   Places (free monthly GeoParquet on public S3, DuckDB bbox query;
+   primary since Dec 13), OpenStreetMap / Overpass as fallback, a bulk CSV import
    (e.g. an Overture Maps Places export), or hand-seeding from Google
    Maps. Rows with a website are dropped; deduped into `businesses.csv`.
 2. **Build** (`preview.py`) — a preview site per business from its real
@@ -349,3 +350,18 @@ python delivery.py --mark-paid --business "Joe's Tacos" --amount 350
   they are not; auto-checker passes the exact link and catches
   wrong, missing and unconfigured Stripe links; a pitch carrying
   a Stripe link flags.
+
+- Dec 13 finder fix (why businesses.csv was empty): GitHub run #5
+  (Dec 12) failed every Overpass tile — overpass-api.de at capacity,
+  private.coffee/kumi backend error page — and the code capped
+  attempts at 2 mirrors, so the third mirror was never tried. The
+  commit step also failed every run (`git add` with a missing
+  pathspec adds nothing), and the Dec 13 6 AM scheduled run never
+  fired (top-of-hour cron). Fixes: Overture Maps Places is now the
+  primary source (DuckDB, no key), Overpass is fallback with all
+  mirrors + circuit breaker + rejection stats, cron moved to
+  6:17 AM PT / hourly :23, commit step adds only existing paths,
+  finder adds 300 new/day email-first. Verified Dec 13 locally:
+  Inland Empire Overture pool = 14,344 no-website contactable
+  businesses after filters (3,668 with an email, 10,676 phone-only);
+  one run added 300, all 300 with an email. **159/159 tests pass.**
