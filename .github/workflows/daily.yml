@@ -30,8 +30,8 @@ name: Website agency daily
 #     deployed there are simply no issues to poll.
 on:
   schedule:
-    - cron: "0 14 * * 0,1,2,3,4,5"   # 6:00 AM PT, Sun-Fri (not Sabbath)
-    - cron: "0 * * * 0,1,2,3,4,5"    # hourly check, Sun-Fri
+    - cron: "17 14 * * 0,1,2,3,4,5"  # 6:17 AM PT, Sun-Fri (not Sabbath; off the hour, GitHub drops :00 runs)
+    - cron: "23 * * * 0,1,2,3,4,5"   # hourly check, Sun-Fri (off the hour)
   workflow_dispatch:
 
 permissions:
@@ -45,7 +45,7 @@ concurrency:
 
 jobs:
   daily:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 14 * * 0,1,2,3,4,5'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 14 * * 0,1,2,3,4,5'
     runs-on: ubuntu-latest
     timeout-minutes: 30   # hard cap: a hung step can never stall the day
     env:
@@ -57,7 +57,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Find new no-website businesses (free, Overpass)
+      - name: Install DuckDB (Overture Maps finder, free)
+        run: pip install duckdb
+      - name: Find new no-website businesses (Overture, Overpass fallback)
         run: python finder.py --region inland-empire || true
       - name: Run autopilot (drafts only, target 300/day, minimum 5/day, no maximum)
         run: python autopilot.py --run
@@ -72,12 +74,12 @@ jobs:
         run: |
           git config user.name "website-agency"
           git config user.email "website-agency@local"
-          git add businesses.csv tracker.csv previews drafts invoices delivered daily-reports payments_log.json maintenance_log.json maintenance_requests.json || true
+          for p in businesses.csv tracker.csv previews drafts invoices delivered daily-reports payments_log.json maintenance_log.json maintenance_requests.json; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet || git commit -m "Daily website agency run"
           git push || true
 
   hourly-check:
-    if: github.event.schedule == '0 * * * 0,1,2,3,4,5'
+    if: github.event.schedule == '23 * * * 0,1,2,3,4,5'
     runs-on: ubuntu-latest
     timeout-minutes: 10   # hard cap: hourly check never piles up
     env:
@@ -107,6 +109,6 @@ jobs:
         run: |
           git config user.name "website-agency"
           git config user.email "website-agency@local"
-          git add tracker.csv delivered drafts payments_log.json maintenance_log.json maintenance_requests.json || true
+          for p in tracker.csv delivered drafts payments_log.json maintenance_log.json maintenance_requests.json; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet || git commit -m "Hourly check: payments + maintenance updates"
           git push || true
