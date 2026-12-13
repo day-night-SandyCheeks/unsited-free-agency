@@ -146,7 +146,10 @@ class FinderTimeoutTests(unittest.TestCase):
 
     def test_defaults_are_hard_limits(self):
         self.assertLessEqual(finder.REQUEST_TIMEOUT_SECONDS, 30)
-        self.assertLessEqual(finder.MAX_ATTEMPTS_PER_TILE, 2)
+        # All mirrors may be tried (Dec 13: capping at 2 meant the
+        # working mirror was never reached); circuit breaker bounds it.
+        self.assertLessEqual(finder.MAX_ATTEMPTS_PER_TILE,
+                             len(finder.OVERPASS_ENDPOINTS))
         self.assertLessEqual(finder.BUDGET_SECONDS, 8 * 60)
         # Server-side query timeout stays under the client timeout.
         self.assertIn("[timeout:25]",
@@ -164,7 +167,8 @@ class FinderMainFailSoftTests(unittest.TestCase):
                                       return_value=fetch_result), \
                     mock.patch.object(sys, "argv",
                                       ["finder.py", "--region",
-                                       "inland-empire"]), \
+                                       "inland-empire", "--source",
+                                       "overpass"]), \
                     redirect_stdout(out):
                 code = finder.main()
             saved = finder.load_businesses(path=csv_path)
