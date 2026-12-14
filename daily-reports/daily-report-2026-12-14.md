@@ -1,0 +1,1236 @@
+# Website agency daily run — 2026-12-14
+
+Mode: run (drafts only, nothing sends either way)
+
+Previews built today: 600 (target 300/day, minimum 5/day, no maximum)
+
+What bound today: target met (300/day)
+
+Pitch drafts written: 600
+
+Auto-check: 599 drafts PASSED every check (batch-approve in one decision), 1 FLAGGED for her eyes (1-2 min each, roughly 1-2 min) — review queue: /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/REVIEW-QUEUE-2026-12-14.md
+
+Built but phone-only (no email to pitch): 0
+
+Follow-up drafts: 0
+
+Closed today: 0 (stop at 3)
+
+Tracker total: 600 of 1800 target clients — {'new': 600}
+
+- built: 2nd Avenue Boutique -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/2nd-avenue-boutique/index.html
+- built: 2ndtononetattooco -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/2ndtononetattooco/index.html
+- built: 369 Ramen & Poke & Sushi -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/369-ramen-poke-sushi/index.html
+- built: A & D Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/a-d-auto-repair/index.html
+- built: A Solutions Tire Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/a-solutions-tire-shop/index.html
+- built: A-1 Coin Laundry -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/a-1-coin-laundry/index.html
+- built: AAL RCFE -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/aal-rcfe/index.html
+- built: ALL IN Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/all-in-church/index.html
+- built: ATW Arandas Tires and Wheels -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/atw-arandas-tires-and-wheels/index.html
+- built: Addicted2Fitness, LLC -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/addicted2fitness-llc/index.html
+- built: Adobe Country Realty -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/adobe-country-realty/index.html
+- built: Advance Muffler Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/advance-muffler-shop/index.html
+- built: Advanced Steel Recovery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/advanced-steel-recovery/index.html
+- built: Advantage Hospice Providers -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/advantage-hospice-providers/index.html
+- built: Ak Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ak-market/index.html
+- built: Al Chile -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/al-chile/index.html
+- built: Al Rahma Food Bank -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/al-rahma-food-bank/index.html
+- built: Alanberto's Mexican Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/alanberto-s-mexican-food/index.html
+- built: Alessandro Auto Spa Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/alessandro-auto-spa-inc/index.html
+- built: Alicia's Hair Design -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/alicia-s-hair-design/index.html
+- built: Alpha auto repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/alpha-auto-repair/index.html
+- built: Ambergate Escrow -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ambergate-escrow/index.html
+- built: Amcal Automotive -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/amcal-automotive/index.html
+- built: American Liquor & Tobacco -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/american-liquor-tobacco/index.html
+- built: American Modified Auto Body, Paint & Restoration, Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/american-modified-auto-body-paint-restoration-inc/index.html
+- built: Americas Income Tax Service -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/americas-income-tax-service/index.html
+- built: Ana M Gama DDS -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ana-m-gama-dds/index.html
+- built: Angeles Nursery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/angeles-nursery/index.html
+- built: Anna's Shoes & clothing -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/anna-s-shoes-clothing/index.html
+- built: Antojitos Tierra Caliente -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/antojitos-tierra-caliente/index.html
+- built: Apex Kart Racing -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/apex-kart-racing/index.html
+- built: Apna Punjab And India Bazar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/apna-punjab-and-india-bazar/index.html
+- built: Archibald Dental Practice -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/archibald-dental-practice/index.html
+- built: Arise Taekwondo -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/arise-taekwondo/index.html
+- built: Artista Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/artista-salon/index.html
+- built: Ary’s Tire Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ary-s-tire-shop/index.html
+- built: Asthetik Nails & Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/asthetik-nails-spa/index.html
+- built: Auto Center Dealer -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/auto-center-dealer/index.html
+- built: Auto Retail Group - ARG -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/auto-retail-group-arg/index.html
+- built: Auto Upholestery by jr. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/auto-upholestery-by-jr/index.html
+- built: AutoZone Distribution Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/autozone-distribution-center/index.html
+- built: B & J Garage -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/b-j-garage/index.html
+- built: BH Construction -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bh-construction/index.html
+- built: BHY Tire and Wheel -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bhy-tire-and-wheel/index.html
+- built: BK Subs -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bk-subs/index.html
+- built: Baas Hair Studio -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/baas-hair-studio/index.html
+- built: Baby's Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/baby-s-tacos/index.html
+- built: Baja Mar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/baja-mar/index.html
+- built: Bally Spa and Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bally-spa-and-massage/index.html
+- built: Banta Community Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/banta-community-center/index.html
+- built: Barajas Feed & Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/barajas-feed-supply/index.html
+- built: Baseline Books -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/baseline-books/index.html
+- built: Beast Bikes -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/beast-bikes/index.html
+- built: Bella's Clothing & Alterations -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bella-s-clothing-alterations/index.html
+- built: Bertino Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bertino-insurance-services/index.html
+- built: Best 99 Cent Store -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/best-99-cent-store/index.html
+- built: Best Customs Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/best-customs-auto-repair/index.html
+- built: Bismillah Farm and Spices -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bismillah-farm-and-spices/index.html
+- built: Bleu Wine And Spirits -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bleu-wine-and-spirits/index.html
+- built: Blvd Ink So Cal -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/blvd-ink-so-cal/index.html
+- built: Boba Fiend Tea House -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/boba-fiend-tea-house/index.html
+- built: Bobos Beauty Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bobos-beauty-supply/index.html
+- built: Bravo Dental Group and Orthodontics of Corona -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bravo-dental-group-and-orthodontics-of-corona/index.html
+- built: Break the Ice -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/break-the-ice/index.html
+- built: Brenda Ramirez, LDA & Notary -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/brenda-ramirez-lda-notary/index.html
+- built: Bridge Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bridge-tax-services/index.html
+- built: Brockton Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/brockton-insurance-services/index.html
+- built: Bros. Auto Performance & Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bros-auto-performance-repair/index.html
+- built: Brush & Pupps Grooming -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/brush-pupps-grooming/index.html
+- built: Bud's Foreign Car Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/bud-s-foreign-car-services/index.html
+- built: Burger Blvd -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/burger-blvd/index.html
+- built: Burger Point -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/burger-point/index.html
+- built: Bánh Mì Minh Nhat -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/b-nh-m-minh-nhat/index.html
+- built: C and E Machine Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/c-and-e-machine-shop/index.html
+- built: C and N Truck Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/c-and-n-truck-repair/index.html
+- built: CC moon nails in Chino -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/cc-moon-nails-in-chino/index.html
+- built: CSI Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/csi-inc/index.html
+- built: Caballero Wedding Chapel -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/caballero-wedding-chapel/index.html
+- built: Cafe O Creamery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/cafe-o-creamery/index.html
+- built: California Auto and Suspension -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/california-auto-and-suspension/index.html
+- built: Calvary Deaf Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/calvary-deaf-church/index.html
+- built: Camila's Registration Smog -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/camila-s-registration-smog/index.html
+- built: Campillos Embroidery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/campillos-embroidery/index.html
+- built: Capilla de Gracia -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/capilla-de-gracia/index.html
+- built: Capillus Culture -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/capillus-culture/index.html
+- built: Capri Motel -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/capri-motel/index.html
+- built: Carniceria El Cachanilla -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/carniceria-el-cachanilla/index.html
+- built: Carrie Out -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/carrie-out/index.html
+- built: Casa De Oracion - Riverside -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/casa-de-oracion-riverside/index.html
+- built: Casa Mota -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/casa-mota/index.html
+- built: Casa de Su Presencia Ontario -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/casa-de-su-presencia-ontario/index.html
+- built: Castaneda Family Child Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/castaneda-family-child-care/index.html
+- built: Castellon Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/castellon-tacos/index.html
+- built: Center Of Hope -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/center-of-hope/index.html
+- built: Central City Tattoo -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/central-city-tattoo/index.html
+- built: Central Muffler Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/central-muffler-shop/index.html
+- built: Centro Nueva Esperanza -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/centro-nueva-esperanza/index.html
+- built: Centro Santo Tomas de Aquino -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/centro-santo-tomas-de-aquino/index.html
+- built: Champion Auto Service -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/champion-auto-service/index.html
+- built: Champion Taekwondo -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/champion-taekwondo/index.html
+- built: Char'N Grill -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/char-n-grill/index.html
+- built: Characters Sportsbar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/characters-sportsbar/index.html
+- built: Chino Hills Barbers -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/chino-hills-barbers/index.html
+- built: Chris's Burgers -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/chris-s-burgers/index.html
+- built: Christy's Donut Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/christy-s-donut-shop/index.html
+- built: Chuy's Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/chuy-s-market/index.html
+- built: City Male Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/city-male-barbershop/index.html
+- built: CoLab Kitchens -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/colab-kitchens/index.html
+- built: Condron Coffee -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/condron-coffee/index.html
+- built: Confia Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/confia-services/index.html
+- built: Corina's Hair Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/corina-s-hair-salon/index.html
+- built: Corona Puerta De Paz -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/corona-puerta-de-paz/index.html
+- built: Corona Samoan Assembly Of God -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/corona-samoan-assembly-of-god/index.html
+- built: Corporate Packaging Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/corporate-packaging-inc/index.html
+- built: Cowtown Singles Square Dance -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/cowtown-singles-square-dance/index.html
+- built: Crowleys Tavern Pizza and Brew -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/crowleys-tavern-pizza-and-brew/index.html
+- built: Crown Wigs & Beauty Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/crown-wigs-beauty-supply/index.html
+- built: Culebra Cigar Co. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/culebra-cigar-co/index.html
+- built: DJS Glass & Mirrors -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/djs-glass-mirrors/index.html
+- built: DJs Hair Design -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/djs-hair-design/index.html
+- built: DPA Transmissions -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dpa-transmissions/index.html
+- built: Dad's Tacos and Burritos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dad-s-tacos-and-burritos/index.html
+- built: Daddys Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/daddys-liquor/index.html
+- built: Danny's Automotive Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/danny-s-automotive-repair/index.html
+- built: Deane's Bar and Thrill -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/deane-s-bar-and-thrill/index.html
+- built: Del Rosa Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/del-rosa-massage/index.html
+- built: Delicias La Michoacana ICE CREAM -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/delicias-la-michoacana-ice-cream/index.html
+- built: Delta Drugs -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/delta-drugs/index.html
+- built: Dentistry at Empire Lakes -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dentistry-at-empire-lakes/index.html
+- built: Diamond D Trucks -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/diamond-d-trucks/index.html
+- built: Diane's Deli -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/diane-s-deli/index.html
+- built: Discount Auto Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/discount-auto-center/index.html
+- built: Dispatch Trucking -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dispatch-trucking/index.html
+- built: Dominion Life Apostolic Ministries -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dominion-life-apostolic-ministries/index.html
+- built: Don Diablos Ceviche Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/don-diablos-ceviche-bar/index.html
+- built: Donut King -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/donut-king/index.html
+- built: Donut Star -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/donut-star/index.html
+- built: Donut Town Highland -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/donut-town-highland/index.html
+- built: Doraval Discount -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/doraval-discount/index.html
+- built: Dova Cafe -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dova-cafe/index.html
+- built: Dr. Ana Godoy -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dr-ana-godoy/index.html
+- built: Dr. Gill's Family Dentistry-Colton -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dr-gill-s-family-dentistry-colton/index.html
+- built: Draft Cuts Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/draft-cuts-barbershop/index.html
+- built: Durans family Daycare -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/durans-family-daycare/index.html
+- built: Dynasty Suites Redlands - Loma Linda -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/dynasty-suites-redlands-loma-linda/index.html
+- built: EL Caballo Mufflers -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-caballo-mufflers/index.html
+- built: EZKICKS -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ezkicks/index.html
+- built: Earth Roots -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/earth-roots/index.html
+- built: Eastwest Physical Therapy -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/eastwest-physical-therapy/index.html
+- built: Eden East Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/eden-east-bar/index.html
+- built: El Paraiso Salvadoreno -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-paraiso-salvadoreno/index.html
+- built: El Pollo Dorado & Mexican Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-pollo-dorado-mexican-food/index.html
+- built: El Primo Smog -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-primo-smog/index.html
+- built: El Rey Tacos Y Mariscos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-rey-tacos-y-mariscos/index.html
+- built: El Rico Pollo -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-rico-pollo/index.html
+- built: El Tarasco Meat Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-tarasco-meat-market/index.html
+- built: El Zacatecas -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/el-zacatecas/index.html
+- built: Electric Beauty Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/electric-beauty-salon/index.html
+- built: Empire Barber Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/empire-barber-club/index.html
+- built: Escuela Si Se Puede -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/escuela-si-se-puede/index.html
+- built: Express Automotive & Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/express-automotive-tires/index.html
+- built: F I S Auto Rebuilder -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/f-i-s-auto-rebuilder/index.html
+- built: Faith Southern Baptist Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/faith-southern-baptist-church/index.html
+- built: Family street food -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/family-street-food/index.html
+- built: Fast 5 Pizza -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/fast-5-pizza/index.html
+- built: Fast Batteries -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/fast-batteries/index.html
+- built: Fellowship Warehousing & Logistics -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/fellowship-warehousing-logistics/index.html
+- built: Feniks Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/feniks-auto/index.html
+- built: Fighter's Corner -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/fighter-s-corner/index.html
+- built: Flats Wings And Fry Haven -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/flats-wings-and-fry-haven/index.html
+- built: Flights Bar and Eats -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/flights-bar-and-eats/index.html
+- built: Flotrice Hair Boutique & Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/flotrice-hair-boutique-salon/index.html
+- built: Fontana Best Lube -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/fontana-best-lube/index.html
+- built: Fontana Tire Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/fontana-tire-center/index.html
+- built: Fontana Window Tint and Upholstery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/fontana-window-tint-and-upholstery/index.html
+- built: Food House Persian Cuisine -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/food-house-persian-cuisine/index.html
+- built: Foothill Suites -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/foothill-suites/index.html
+- built: Galicia's Water & Ice Cream -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/galicia-s-water-ice-cream/index.html
+- built: Gamer's Haven SoCal -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/gamer-s-haven-socal/index.html
+- built: Gangs to Grace Car Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/gangs-to-grace-car-club/index.html
+- built: Garden Inn -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/garden-inn/index.html
+- built: Gaye Marie's Sewing Lab -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/gaye-marie-s-sewing-lab/index.html
+- built: General Auto Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/general-auto-care/index.html
+- built: German and Japanese Auto Pro -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/german-and-japanese-auto-pro/index.html
+- built: Get Thin Treatments -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/get-thin-treatments/index.html
+- built: Godina Custom Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/godina-custom-services/index.html
+- built: Golden Bear Towing -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/golden-bear-towing/index.html
+- built: Golden Chopstix -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/golden-chopstix/index.html
+- built: Golden Chopstix Rialto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/golden-chopstix-rialto/index.html
+- built: Golden Dragon Chinese Fast Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/golden-dragon-chinese-fast-food/index.html
+- built: Golden Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/golden-nails/index.html
+- built: Good Price Restaurant Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/good-price-restaurant-supply/index.html
+- built: Goyo’s Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/goyo-s-tires/index.html
+- built: Grace Alive Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/grace-alive-church/index.html
+- built: Granados Body Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/granados-body-shop/index.html
+- built: Grande Auto Body -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/grande-auto-body/index.html
+- built: Greatcuts Hair Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/greatcuts-hair-care/index.html
+- built: Greater Light Community Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/greater-light-community-church/index.html
+- built: Green Tech Collision Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/green-tech-collision-center/index.html
+- built: Guerreros Birrieria -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/guerreros-birrieria/index.html
+- built: Guizars Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/guizars-insurance-services/index.html
+- built: HKBP Indonesian Lutheran Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hkbp-indonesian-lutheran-church/index.html
+- built: HOTH Gift shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hoth-gift-shop/index.html
+- built: Hair Creations -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hair-creations/index.html
+- built: HeBrews Coffee & Water -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hebrews-coffee-water/index.html
+- built: Heavy Clouds Smoke and Vape Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/heavy-clouds-smoke-and-vape-shop/index.html
+- built: Henry Rodriguez Auto Upholstery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/henry-rodriguez-auto-upholstery/index.html
+- built: Hi-Tech Auto Repair, Pomona -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hi-tech-auto-repair-pomona/index.html
+- built: HiHi Tea House -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hihi-tea-house/index.html
+- built: Hibachi 38 Truck Supreme -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hibachi-38-truck-supreme/index.html
+- built: Highland Hand Car Wash -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/highland-hand-car-wash/index.html
+- built: Hillside Fine Art -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hillside-fine-art/index.html
+- built: Holy Cross Armenian Apostolic Church of Upland -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/holy-cross-armenian-apostolic-church-of-upland/index.html
+- built: Honda and Foreign Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/honda-and-foreign-auto/index.html
+- built: Hope Dealer Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hope-dealer-church/index.html
+- built: Hope For Home Pomona -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hope-for-home-pomona/index.html
+- built: Hotel d'Lins -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hotel-d-lins/index.html
+- built: Hungry Bear Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/hungry-bear-tacos/index.html
+- built: I Nails Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/i-nails-bar/index.html
+- built: I-Wash Express -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/i-wash-express/index.html
+- built: I.E.I Detail Supplies -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/i-e-i-detail-supplies/index.html
+- built: IABC Central Campus -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iabc-central-campus/index.html
+- built: IE Smoke and Vape -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ie-smoke-and-vape/index.html
+- built: Icare Infusion Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/icare-infusion-center/index.html
+- built: Iglesia Apostolica Mission De Amor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iglesia-apostolica-mission-de-amor/index.html
+- built: Iglesia Bautista Nuevo Nacimiento -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iglesia-bautista-nuevo-nacimiento/index.html
+- built: Iglesia De Dios Pentecostal -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iglesia-de-dios-pentecostal/index.html
+- built: Iglesia El Calvario -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iglesia-el-calvario/index.html
+- built: Iglesia Fuente De Vida -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iglesia-fuente-de-vida/index.html
+- built: Iglesia Vision Eterna MV -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iglesia-vision-eterna-mv/index.html
+- built: In The Shadow Fadez Barber Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/in-the-shadow-fadez-barber-lounge/index.html
+- built: In and Out Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/in-and-out-tires/index.html
+- built: India Bazaar - Upland -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/india-bazaar-upland/index.html
+- built: Infinity Community Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/infinity-community-church/index.html
+- built: Inked Empire -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/inked-empire/index.html
+- built: Inland Golf Range -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/inland-golf-range/index.html
+- built: Inland Heart Doctor's Medical -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/inland-heart-doctor-s-medical/index.html
+- built: Irish Cleaners -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/irish-cleaners/index.html
+- built: It's About Time Barber Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/it-s-about-time-barber-shop/index.html
+- built: J & M Trophies -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/j-m-trophies/index.html
+- built: J&D Income Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/j-d-income-tax-services/index.html
+- built: J&L D Sunset Wholesale -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/j-l-d-sunset-wholesale/index.html
+- built: J&O fast motors -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/j-o-fast-motors/index.html
+- built: J's Family Auto Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/j-s-family-auto-center/index.html
+- built: JB Treasures & Collectibles Antique Mall -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jb-treasures-collectibles-antique-mall/index.html
+- built: JB's Barber Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jb-s-barber-shop/index.html
+- built: JJ Nails & Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jj-nails-spa/index.html
+- built: JP Performance Transmissions -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jp-performance-transmissions/index.html
+- built: Japan Auto Zone -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/japan-auto-zone/index.html
+- built: Japanese Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/japanese-massage/index.html
+- built: Jas Mobile Truck Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jas-mobile-truck-repair/index.html
+- built: Jason's Auto & Diesel Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jason-s-auto-diesel-repair/index.html
+- built: Jason's Wheel Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jason-s-wheel-repair/index.html
+- built: Jay's Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jay-s-market/index.html
+- built: Jayasekera Family Day Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jayasekera-family-day-care/index.html
+- built: Jerry L Pettis Memorial Veterans Hospital -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jerry-l-pettis-memorial-veterans-hospital/index.html
+- built: Jersey Business Park -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jersey-business-park/index.html
+- built: Jimmie Hancock's Formal Wear -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jimmie-hancock-s-formal-wear/index.html
+- built: Joes Fleet Paint (J&E TRUKNBUS INC) -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/joes-fleet-paint-j-e-truknbus-inc/index.html
+- built: John Coon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/john-coon/index.html
+- built: Joshua Center Christian Academy -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/joshua-center-christian-academy/index.html
+- built: Josie's Bakery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/josie-s-bakery/index.html
+- built: JoyasJulie925 -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/joyasjulie925/index.html
+- built: Julian Manuel Tudose -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/julian-manuel-tudose/index.html
+- built: Julian's Raspados -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/julian-s-raspados/index.html
+- built: Jurupa Smoke Shop Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/jurupa-smoke-shop-inc/index.html
+- built: Just Bargain -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/just-bargain/index.html
+- built: K D's Donuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/k-d-s-donuts/index.html
+- built: KB Korner Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/kb-korner-liquor/index.html
+- built: KVCR Public Media -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/kvcr-public-media/index.html
+- built: Kaiser Permanente -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/kaiser-permanente/index.html
+- built: Karl's Auto Machine -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/karl-s-auto-machine/index.html
+- built: Kawasaki Motors -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/kawasaki-motors/index.html
+- built: Keriko Pollos y Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/keriko-pollos-y-tacos/index.html
+- built: King Kebab -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/king-kebab/index.html
+- built: Kingdom Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/kingdom-barbershop/index.html
+- built: Kitty Nails Spa 2 -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/kitty-nails-spa-2/index.html
+- built: Kiyora Sushi -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/kiyora-sushi/index.html
+- built: Klownski Vendors and Small business owners -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/klownski-vendors-and-small-business-owners/index.html
+- built: L & L Nursery Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/l-l-nursery-supply/index.html
+- built: L.N.Eyebrows Threading(Brow Bar threading studio) -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/l-n-eyebrows-threading-brow-bar-threading-studio/index.html
+- built: LUMI Cake Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lumi-cake-supply/index.html
+- built: La Cadena Events Center Hall -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-cadena-events-center-hall/index.html
+- built: La Cascada -Drinking Water & Ice- -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-cascada-drinking-water-ice/index.html
+- built: La Cocina de Sivar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-cocina-de-sivar/index.html
+- built: La Garrafa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-garrafa/index.html
+- built: La Isla de Ixtapa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-isla-de-ixtapa/index.html
+- built: La Katrina Mexican Grill and Cantina -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-katrina-mexican-grill-and-cantina/index.html
+- built: La Mazorca -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-mazorca/index.html
+- built: La Michoacana Ice Cream Bars & More -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-michoacana-ice-cream-bars-more/index.html
+- built: La Michoacana Ice Cream Parlor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-michoacana-ice-cream-parlor/index.html
+- built: La Michoacana Moderna -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-michoacana-moderna/index.html
+- built: La Reyna Meat Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-reyna-meat-market/index.html
+- built: La Sabrosona Bakery Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-sabrosona-bakery-inc/index.html
+- built: La Sierra Multiservices -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-sierra-multiservices/index.html
+- built: La Truck Sales -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/la-truck-sales/index.html
+- built: Laundry Day Laundromat/Wash N Fold -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/laundry-day-laundromat-wash-n-fold/index.html
+- built: Laura's Wellness Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/laura-s-wellness-spa/index.html
+- built: Laura's Zumba Lovers Studio & Nutrition -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/laura-s-zumba-lovers-studio-nutrition/index.html
+- built: Le DEE Thai Cuisine -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/le-dee-thai-cuisine/index.html
+- built: Liam's Irish Pub & Fare -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/liam-s-irish-pub-fare/index.html
+- built: Liberty Pizza -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/liberty-pizza/index.html
+- built: Licha Barber & Beauty Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/licha-barber-beauty-salon/index.html
+- built: Lily Nails & Lash -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lily-nails-lash/index.html
+- built: Lim's Honda Acura -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lim-s-honda-acura/index.html
+- built: Limitless Automotive Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/limitless-automotive-group/index.html
+- built: Lincoln Smoke Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lincoln-smoke-shop/index.html
+- built: Lions Den -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lions-den/index.html
+- built: Living By Faith Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/living-by-faith-church/index.html
+- built: Liz's Barber & Beauty -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/liz-s-barber-beauty/index.html
+- built: Los Compadres Smog Check -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/los-compadres-smog-check/index.html
+- built: Los Cuates Raspados & mas. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/los-cuates-raspados-mas/index.html
+- built: Los Gallos Boxing Academy -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/los-gallos-boxing-academy/index.html
+- built: Lourdes Cardoso Skin Spa. Lourdes Cardoso DDS, Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lourdes-cardoso-skin-spa-lourdes-cardoso-dds-inc/index.html
+- built: Love Letter Pizza & Chicken -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/love-letter-pizza-chicken/index.html
+- built: Low Cost Auto Glass -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/low-cost-auto-glass/index.html
+- built: Luque's Cars Alarms & Tint -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/luque-s-cars-alarms-tint/index.html
+- built: Lux Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lux-spa/index.html
+- built: Luxe 22 Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/luxe-22-salon/index.html
+- built: M and M Video Games -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/m-and-m-video-games/index.html
+- built: MOON GRILL Hawaiian BBQ -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/moon-grill-hawaiian-bbq/index.html
+- built: MRB Deer Creek Car Wash -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mrb-deer-creek-car-wash/index.html
+- built: MSG Bookkeeping and Tax Service -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/msg-bookkeeping-and-tax-service/index.html
+- built: MYLA Mexican Bistro -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/myla-mexican-bistro/index.html
+- built: Mad Tech Diesel Workz -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mad-tech-diesel-workz/index.html
+- built: Maiz Cocina -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/maiz-cocina/index.html
+- built: Mama T Parenti's Delicatessen -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mama-t-parenti-s-delicatessen/index.html
+- built: Manna Donuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/manna-donuts/index.html
+- built: Manny's Auto Body -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/manny-s-auto-body/index.html
+- built: Manny’s Car Spot -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/manny-s-car-spot/index.html
+- built: Manuel's Tires Wheel & Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/manuel-s-tires-wheel-auto/index.html
+- built: Mario's Auto Works Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mario-s-auto-works-inc/index.html
+- built: Mariscos Chinola -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mariscos-chinola/index.html
+- built: Mariscos El Puerto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mariscos-el-puerto/index.html
+- built: Mariscos Espinoza -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mariscos-espinoza/index.html
+- built: Marks Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/marks-auto/index.html
+- built: Mars Studio -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mars-studio/index.html
+- built: Marthas Income Tax -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/marthas-income-tax/index.html
+- built: Mas Auto and Truck Electric -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mas-auto-and-truck-electric/index.html
+- built: Master Nuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/master-nuts/index.html
+- built: Mayen Truck Accessories -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mayen-truck-accessories/index.html
+- built: Meadowbrook Boxing Academy -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/meadowbrook-boxing-academy/index.html
+- built: Mei Mei Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mei-mei-spa/index.html
+- built: Melis PetShop Feed&Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/melis-petshop-feed-supply/index.html
+- built: Mens Suits King Fashion -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mens-suits-king-fashion/index.html
+- built: Metamorphosis -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/metamorphosis/index.html
+- built: Metro Supermarket -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/metro-supermarket/index.html
+- built: Metropolitan Medical Clinics -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/metropolitan-medical-clinics/index.html
+- built: Mia's Kitchen -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mia-s-kitchen/index.html
+- built: Milliken Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/milliken-liquor/index.html
+- built: Mills Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mills-market/index.html
+- built: Mission Bell Motorworks -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mission-bell-motorworks/index.html
+- built: Mission Collision & Motoring -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mission-collision-motoring/index.html
+- built: Mode San Bernardino -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mode-san-bernardino/index.html
+- built: Monica's | Mexican Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/monica-s-mexican-food/index.html
+- built: Moon Auto Collision -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/moon-auto-collision/index.html
+- built: Moreno Valley Low Cost Furniture Outlet -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/moreno-valley-low-cost-furniture-outlet/index.html
+- built: Mount Zion Church of God In Christ -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/mount-zion-church-of-god-in-christ/index.html
+- built: Muro's Clay Pots -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/muro-s-clay-pots/index.html
+- built: ND Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/nd-nails/index.html
+- built: Napoleon Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/napoleon-lounge/index.html
+- built: Native Son -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/native-son/index.html
+- built: Neighborhood Food Pantry -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/neighborhood-food-pantry/index.html
+- built: Neo Martial Arts -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/neo-martial-arts/index.html
+- built: New Beginnings Christian Fellowship -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/new-beginnings-christian-fellowship/index.html
+- built: New City Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/new-city-church/index.html
+- built: New Indian Restaurant -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/new-indian-restaurant/index.html
+- built: New Look Beauty Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/new-look-beauty-salon/index.html
+- built: Newlook Eyebrow Threading -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/newlook-eyebrow-threading/index.html
+- built: Nichos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/nichos/index.html
+- built: Nicole Family Day Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/nicole-family-day-care/index.html
+- built: Nidia Income Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/nidia-income-tax-services/index.html
+- built: Nik Knack Ranch -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/nik-knack-ranch/index.html
+- built: Nikki's Pet Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/nikki-s-pet-spa/index.html
+- built: Norco Auto Excellence -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/norco-auto-excellence/index.html
+- built: Norco RV Storage -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/norco-rv-storage/index.html
+- built: Norco Urgent Care Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/norco-urgent-care-center/index.html
+- built: O. Poke and Boba -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/o-poke-and-boba/index.html
+- built: Oasis Dental -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/oasis-dental/index.html
+- built: Old School Motorsports -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/old-school-motorsports/index.html
+- built: Olive Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/olive-massage/index.html
+- built: One Nail&Lash -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/one-nail-lash/index.html
+- built: Oscar's Auto Care & Smog Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/oscar-s-auto-care-smog-services/index.html
+- built: P & S Truck Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/p-s-truck-center/index.html
+- built: PC Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pc-auto-repair/index.html
+- built: PHO VIET -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pho-viet/index.html
+- built: Pacific Stereo -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pacific-stereo/index.html
+- built: Pain Cave Boxing and Muay Thai -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pain-cave-boxing-and-muay-thai/index.html
+- built: PapaPollo -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/papapollo/index.html
+- built: Paul Williams Gallery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/paul-williams-gallery/index.html
+- built: People's Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/people-s-care/index.html
+- built: Pepper Tree Motel -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pepper-tree-motel/index.html
+- built: Pho Spot -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pho-spot/index.html
+- built: Pierce Automotive -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pierce-automotive/index.html
+- built: Pita Street -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pita-street/index.html
+- built: Platinum VIP Detailing -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/platinum-vip-detailing/index.html
+- built: Plaza Senior -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/plaza-senior/index.html
+- built: Plush Pups pet boutique and spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/plush-pups-pet-boutique-and-spa/index.html
+- built: Poke Hana -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/poke-hana/index.html
+- built: Pomona Valley Transfer Station -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pomona-valley-transfer-station/index.html
+- built: Posh Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/posh-nails/index.html
+- built: Pothead cafe -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pothead-cafe/index.html
+- built: Pound for Pound -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pound-for-pound/index.html
+- built: Preserve What You Love -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/preserve-what-you-love/index.html
+- built: Primo's Transmission Total Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/primo-s-transmission-total-care/index.html
+- built: Printshop SB -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/printshop-sb/index.html
+- built: Proshop Automotive Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/proshop-automotive-inc/index.html
+- built: Pub 86 -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pub-86/index.html
+- built: Pure Roots Wellness Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/pure-roots-wellness-center/index.html
+- built: Q&V Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/q-v-auto-repair/index.html
+- built: Queens Jewelers -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/queens-jewelers/index.html
+- built: Quetzal Express -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/quetzal-express/index.html
+- built: Quick Pick Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/quick-pick-liquor/index.html
+- built: Quicker Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/quicker-liquor/index.html
+- built: R Choice Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/r-choice-market/index.html
+- built: R&B Tea -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/r-b-tea/index.html
+- built: R&B Tea Ontario -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/r-b-tea-ontario/index.html
+- built: RJ Welding and Custom Trailers -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rj-welding-and-custom-trailers/index.html
+- built: RSR Tattoos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rsr-tattoos/index.html
+- built: Rainbow Chiropractic -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rainbow-chiropractic/index.html
+- built: Ralph's Muffler and Welding Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ralph-s-muffler-and-welding-services/index.html
+- built: Rancho Alegre -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rancho-alegre/index.html
+- built: Rancho Cucamonga Arabic Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rancho-cucamonga-arabic-church/index.html
+- built: Rancho Janitorial Supplies -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rancho-janitorial-supplies/index.html
+- built: Rancho Los Compadres -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rancho-los-compadres/index.html
+- built: Rancho UTV -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rancho-utv/index.html
+- built: Raspados Parque Morelos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/raspados-parque-morelos/index.html
+- built: Real Estate & Business Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/real-estate-business-insurance-services/index.html
+- built: Realty Masters & Associates -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/realty-masters-associates/index.html
+- built: Red Diamond Home Loans -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/red-diamond-home-loans/index.html
+- built: Redd Robin Studios -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/redd-robin-studios/index.html
+- built: Redlands Chrysler Dodge Jeep Ram Commercial Fleet Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/redlands-chrysler-dodge-jeep-ram-commercial-fleet-center/index.html
+- built: Redlands Executive Suites -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/redlands-executive-suites/index.html
+- built: Regency Inn and Suites -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/regency-inn-and-suites/index.html
+- built: Reliant Family Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/reliant-family-auto/index.html
+- built: Restaurant & Taqueria Los Paisanos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/restaurant-taqueria-los-paisanos/index.html
+- built: Rialto Motor Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rialto-motor-group/index.html
+- built: Riverside Urgent Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/riverside-urgent-care/index.html
+- built: Room 77 -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/room-77/index.html
+- built: Royal Tire Corp -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/royal-tire-corp/index.html
+- built: Rudys auto body -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rudys-auto-body/index.html
+- built: Ryu Kai Karate-Do Shotokan USA -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ryu-kai-karate-do-shotokan-usa/index.html
+- built: Saber Trucking School INC Before C&R trucking academy school -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/saber-trucking-school-inc-before-c-r-trucking-academy-school/index.html
+- built: Sacred Heart Dental Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sacred-heart-dental-care/index.html
+- built: Said Cuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/said-cuts/index.html
+- built: Saigon Delights (Traditional Pho - Banh Mi) -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/saigon-delights-traditional-pho-banh-mi/index.html
+- built: Salas & Mora Immigration and Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/salas-mora-immigration-and-tax-services/index.html
+- built: Salon Blue Aveda Upland -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/salon-blue-aveda-upland/index.html
+- built: Salon Di Capelli -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/salon-di-capelli/index.html
+- built: Salon Madrid -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/salon-madrid/index.html
+- built: Sam Bargain -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sam-bargain/index.html
+- built: Scorpion Billiards -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/scorpion-billiards/index.html
+- built: Sent Out Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sent-out-church/index.html
+- built: Serena Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/serena-nails/index.html
+- built: Sergio's Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sergio-s-tires/index.html
+- built: Set Free Church- Mtn. View -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/set-free-church-mtn-view/index.html
+- built: Signature Nails & Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/signature-nails-spa/index.html
+- built: Silk Eyebrow Threading -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/silk-eyebrow-threading/index.html
+- built: Sita Threading -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sita-threading/index.html
+- built: Smoke 4 Less -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/smoke-4-less/index.html
+- built: Smoke Plus -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/smoke-plus/index.html
+- built: Solid Rock Restoration Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/solid-rock-restoration-church/index.html
+- built: Sombrero Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sombrero-market/index.html
+- built: Sonora Restaurant -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sonora-restaurant/index.html
+- built: Sons Of Ramos Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sons-of-ramos-auto/index.html
+- built: South Side Saloon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/south-side-saloon/index.html
+- built: Southern California Fleet Services Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/southern-california-fleet-services-inc/index.html
+- built: Southridge Dental Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/southridge-dental-group/index.html
+- built: St. Elias Syriac Orthodox Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/st-elias-syriac-orthodox-church/index.html
+- built: Star Nails and Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/star-nails-and-spa/index.html
+- built: Stardust Homes -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/stardust-homes/index.html
+- built: Street Designs -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/street-designs/index.html
+- built: Studio Savannah Hair Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/studio-savannah-hair-salon/index.html
+- built: Styles by Oly -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/styles-by-oly/index.html
+- built: Subs & Spuds -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/subs-spuds/index.html
+- built: Sugarland Monrovia -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sugarland-monrovia/index.html
+- built: Sunny Kids Dental -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sunny-kids-dental/index.html
+- built: Super Penny -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/super-penny/index.html
+- built: Super Penny Mart -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/super-penny-mart/index.html
+- built: Super Sergio's -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/super-sergio-s/index.html
+- built: Superior ADAS and Calibrations -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/superior-adas-and-calibrations/index.html
+- built: Sweet Esthetics -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sweet-esthetics/index.html
+- built: SweetThings Cupcakery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/sweetthings-cupcakery/index.html
+- built: Swirls Soft Serve -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/swirls-soft-serve/index.html
+- built: T Shirts Outlet -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/t-shirts-outlet/index.html
+- built: TAB Dentistry -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tab-dentistry/index.html
+- built: TRA BOBA & SNACK -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tra-boba-snack/index.html
+- built: Taco Bout Good -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/taco-bout-good/index.html
+- built: Tacos Calentano -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tacos-calentano/index.html
+- built: Tacos El Guero -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tacos-el-guero/index.html
+- built: Tacos Marline -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tacos-marline/index.html
+- built: Tacos el Juanito -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tacos-el-juanito/index.html
+- built: Tacos y Mariscos La Gloria -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tacos-y-mariscos-la-gloria/index.html
+- built: Taqueria La Faena -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/taqueria-la-faena/index.html
+- built: Teagarden Muffler & Custom Air Suspension -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/teagarden-muffler-custom-air-suspension/index.html
+- built: Team Success Insurance -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/team-success-insurance/index.html
+- built: Teddy's Laundry - Fontana -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/teddy-s-laundry-fontana/index.html
+- built: Templo de Alabanza Bendicion USA -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/templo-de-alabanza-bendicion-usa/index.html
+- built: Thalía Rangel Studio -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/thali-a-rangel-studio/index.html
+- built: The Ant Hub Boba -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-ant-hub-boba/index.html
+- built: The Bambino Barbershop Ontario -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-bambino-barbershop-ontario/index.html
+- built: The Bulldog Bar and Grill -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-bulldog-bar-and-grill/index.html
+- built: The Dirty Window Gallery -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-dirty-window-gallery/index.html
+- built: The Door Church Colton -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-door-church-colton/index.html
+- built: The Draft Sports Complex -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-draft-sports-complex/index.html
+- built: The Fade Factory Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-fade-factory-barbershop/index.html
+- built: The Farmers' Market at The Grove School -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-farmers-market-at-the-grove-school/index.html
+- built: The Grid Fitness Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-grid-fitness-club/index.html
+- built: The Hair Story Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-hair-story-salon/index.html
+- built: The Hair Witch Project -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-hair-witch-project/index.html
+- built: The Hilltop Collection Banquet Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-hilltop-collection-banquet-center/index.html
+- built: The House of Vape and Smoke -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-house-of-vape-and-smoke/index.html
+- built: The Income Tax Office -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-income-tax-office/index.html
+- built: The Jet Bar & Night Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-jet-bar-night-club/index.html
+- built: The Laundry Place on Orange -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-laundry-place-on-orange/index.html
+- built: The Lobby Cocktail Lounge and Kitchen -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-lobby-cocktail-lounge-and-kitchen/index.html
+- built: The Lords House -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-lords-house/index.html
+- built: The Marquis- Neighborhood Bar & Hangout -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-marquis-neighborhood-bar-hangout/index.html
+- built: The Office Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-office-bar/index.html
+- built: The Patio Grill & Cantina -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-patio-grill-cantina/index.html
+- built: The Pipe King -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-pipe-king/index.html
+- built: The Pond at Casey Orchards, LLC. -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-pond-at-casey-orchards-llc/index.html
+- built: The Print Factory -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-print-factory/index.html
+- built: The Refuge Cigar Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-refuge-cigar-lounge/index.html
+- built: The Riverside Art Parlor -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-riverside-art-parlor/index.html
+- built: The Tint Place -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-tint-place/index.html
+- built: The Treehouse Cafe -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-treehouse-cafe/index.html
+- built: The Village Claremont -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-village-claremont/index.html
+- built: Thirsty Girl Coffee -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/thirsty-girl-coffee/index.html
+- built: Tiffany Inn Corona -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tiffany-inn-corona/index.html
+- built: Tint Lab -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tint-lab/index.html
+- built: Tobacco Crush -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tobacco-crush/index.html
+- built: Tom's #1 World Famous Chili Burgers -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tom-s-1-world-famous-chili-burgers/index.html
+- built: Toni Moore Clothing -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/toni-moore-clothing/index.html
+- built: Tony’s BBQ -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tony-s-bbq/index.html
+- built: Topete Muffler -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/topete-muffler/index.html
+- built: Topo's Restaurant Bar & Banquet Facility -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/topo-s-restaurant-bar-banquet-facility/index.html
+- built: Toys 4 U -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/toys-4-u/index.html
+- built: Trance and Dental Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/trance-and-dental-spa/index.html
+- built: UA Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ua-tires/index.html
+- built: Ultimate Performance Auto & Truck Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ultimate-performance-auto-truck-repair/index.html
+- built: United Mobile Homes Sales -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/united-mobile-homes-sales/index.html
+- built: Unity Church of Truth -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/unity-church-of-truth/index.html
+- built: Universal tire muffler and alignment -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/universal-tire-muffler-and-alignment/index.html
+- built: Unlimited Car Sound -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/unlimited-car-sound/index.html
+- built: Unlimited Cutz Barber Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/unlimited-cutz-barber-shop/index.html
+- built: VFW Post 9223 -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/vfw-post-9223/index.html
+- built: Valley Ice Cream -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/valley-ice-cream/index.html
+- built: Valley Motel -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/valley-motel/index.html
+- built: Vilchez Auto Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/vilchez-auto-care/index.html
+- built: Villa Del Mar Fontana -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/villa-del-mar-fontana/index.html
+- built: Village Dental Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/village-dental-care/index.html
+- built: Vip Nail 💅🏼 Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/vip-nail-spa/index.html
+- built: Voice Of Truth Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/voice-of-truth-church/index.html
+- built: WIN- Chino -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/win-chino/index.html
+- built: Watch Works -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/watch-works/index.html
+- built: Werner & Company CPAs Accounting Firm -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/werner-company-cpas-accounting-firm/index.html
+- built: Wheelers Motorsports -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/wheelers-motorsports/index.html
+- built: Whiskey Republic Spirits & Kitchen -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/whiskey-republic-spirits-kitchen/index.html
+- built: Woods Corner -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/woods-corner/index.html
+- built: Xtreme Autosound -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/xtreme-autosound/index.html
+- built: YR Water store & Asian Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/yr-water-store-asian-market/index.html
+- built: Yucaipa Pizza & Billiards -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/yucaipa-pizza-billiards/index.html
+- built: Zendejas Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/zendejas-tacos/index.html
+- built: Zilla Suites Riverside -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/zilla-suites-riverside/index.html
+- built: brother hair salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/brother-hair-salon/index.html
+- built: exc wheels tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/exc-wheels-tires/index.html
+- built: garagehorch -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/garagehorch/index.html
+- built: iPhone Repair Pros Riverside -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/iphone-repair-pros-riverside/index.html
+- built: karnales barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/karnales-barbershop/index.html
+- built: taco land -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/taco-land/index.html
+- built: On Fire Auto Customs -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/on-fire-auto-customs/index.html
+- built: Palm Steel Welding -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/palm-steel-welding/index.html
+- built: Runa Party Essentials -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/runa-party-essentials/index.html
+- built: Zambrano Plumbing Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/zambrano-plumbing-group/index.html
+- built: Freddysprofessionalfontana -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/freddysprofessionalfontana/index.html
+- built: Ivan's Hair Professionals -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ivan-s-hair-professionals/index.html
+- built: Lytle Creek Shooting Range -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lytle-creek-shooting-range/index.html
+- built: Perfect Peace Christian Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/perfect-peace-christian-center/index.html
+- built: Tacos Los Palomos -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/tacos-los-palomos/index.html
+- built: ATTIC Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/attic-church/index.html
+- built: Biddle Beauty Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/biddle-beauty-lounge/index.html
+- built: Churros Estilo Jalisco -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/churros-estilo-jalisco/index.html
+- built: Collectible Exchange -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/collectible-exchange/index.html
+- built: Holy Name of Jesus Church AACC -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/holy-name-of-jesus-church-aacc/index.html
+- built: I'm Single -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/i-m-single/index.html
+- built: Landmark Coffee Roasters -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/landmark-coffee-roasters/index.html
+- built: Ministerios Amistad Cristiana -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/ministerios-amistad-cristiana/index.html
+- built: Murray Ranch Company -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/murray-ranch-company/index.html
+- built: Rancho El Capulin -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/rancho-el-capulin/index.html
+- built: Redlands Indonesian Sda Fellowship -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/redlands-indonesian-sda-fellowship/index.html
+- built: Templo El-Shaddai -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/templo-el-shaddai/index.html
+- built: The Sandbar & Grill -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/the-sandbar-grill/index.html
+- built: Thomas Winery Plaza -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/thomas-winery-plaza/index.html
+- built: Vida Nueva Claremont -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/vida-nueva-claremont/index.html
+- built: Lovisa -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/lovisa/index.html
+- built: Belvy Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/belvy-lounge/index.html
+- built: Black Widow Ranch -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/black-widow-ranch/index.html
+- built: Blue Mountain -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/blue-mountain/index.html
+- built: UN POCO De TODO -> /home/runner/work/unsited-free-agency/unsited-free-agency/previews/un-poco-de-todo/index.html
+- draft: 2nd Avenue Boutique -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-2nd-avenue-boutique-with-site.md
+- draft: 2ndtononetattooco -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-2ndtononetattooco-with-site.md
+- draft: 369 Ramen & Poke & Sushi -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-369-ramen-poke-sushi-with-site.md
+- draft: A & D Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-a-d-auto-repair-with-site.md
+- draft: A Solutions Tire Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-a-solutions-tire-shop-with-site.md
+- draft: A-1 Coin Laundry -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-a-1-coin-laundry-with-site.md
+- draft: AAL RCFE -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-aal-rcfe-with-site.md
+- draft: ALL IN Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-all-in-church-with-site.md
+- draft: ATW Arandas Tires and Wheels -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-atw-arandas-tires-and-wheels-with-site.md
+- draft: Addicted2Fitness, LLC -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-addicted2fitness-llc-with-site.md
+- draft: Adobe Country Realty -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-adobe-country-realty-with-site.md
+- draft: Advance Muffler Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-advance-muffler-shop-with-site.md
+- draft: Advanced Steel Recovery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-advanced-steel-recovery-with-site.md
+- draft: Advantage Hospice Providers -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-advantage-hospice-providers-with-site.md
+- draft: Ak Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ak-market-with-site.md
+- draft: Al Chile -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-al-chile-with-site.md
+- draft: Al Rahma Food Bank -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-al-rahma-food-bank-with-site.md
+- draft: Alanberto's Mexican Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-alanberto-s-mexican-food-with-site.md
+- draft: Alessandro Auto Spa Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-alessandro-auto-spa-inc-with-site.md
+- draft: Alicia's Hair Design -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-alicia-s-hair-design-with-site.md
+- draft: Alpha auto repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-alpha-auto-repair-with-site.md
+- draft: Ambergate Escrow -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ambergate-escrow-with-site.md
+- draft: Amcal Automotive -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-amcal-automotive-with-site.md
+- draft: American Liquor & Tobacco -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-american-liquor-tobacco-with-site.md
+- draft: American Modified Auto Body, Paint & Restoration, Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-american-modified-auto-body-paint-restoration-inc-with-site.md
+- draft: Americas Income Tax Service -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-americas-income-tax-service-with-site.md
+- draft: Ana M Gama DDS -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ana-m-gama-dds-with-site.md
+- draft: Angeles Nursery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-angeles-nursery-with-site.md
+- draft: Anna's Shoes & clothing -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-anna-s-shoes-clothing-with-site.md
+- draft: Antojitos Tierra Caliente -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-antojitos-tierra-caliente-with-site.md
+- draft: Apex Kart Racing -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-apex-kart-racing-with-site.md
+- draft: Apna Punjab And India Bazar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-apna-punjab-and-india-bazar-with-site.md
+- draft: Archibald Dental Practice -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-archibald-dental-practice-with-site.md
+- draft: Arise Taekwondo -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-arise-taekwondo-with-site.md
+- draft: Artista Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-artista-salon-with-site.md
+- draft: Ary’s Tire Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ary-s-tire-shop-with-site.md
+- draft: Asthetik Nails & Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-asthetik-nails-spa-with-site.md
+- draft: Auto Center Dealer -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-auto-center-dealer-with-site.md
+- draft: Auto Retail Group - ARG -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-auto-retail-group-arg-with-site.md
+- draft: Auto Upholestery by jr. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-auto-upholestery-by-jr-with-site.md
+- draft: AutoZone Distribution Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-autozone-distribution-center-with-site.md
+- draft: B & J Garage -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-b-j-garage-with-site.md
+- draft: BH Construction -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bh-construction-with-site.md
+- draft: BHY Tire and Wheel -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bhy-tire-and-wheel-with-site.md
+- draft: BK Subs -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bk-subs-with-site.md
+- draft: Baas Hair Studio -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-baas-hair-studio-with-site.md
+- draft: Baby's Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-baby-s-tacos-with-site.md
+- draft: Baja Mar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-baja-mar-with-site.md
+- draft: Bally Spa and Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bally-spa-and-massage-with-site.md
+- draft: Banta Community Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-banta-community-center-with-site.md
+- draft: Barajas Feed & Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-barajas-feed-supply-with-site.md
+- draft: Baseline Books -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-baseline-books-with-site.md
+- draft: Beast Bikes -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-beast-bikes-with-site.md
+- draft: Bella's Clothing & Alterations -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bella-s-clothing-alterations-with-site.md
+- draft: Bertino Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bertino-insurance-services-with-site.md
+- draft: Best 99 Cent Store -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-best-99-cent-store-with-site.md
+- draft: Best Customs Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-best-customs-auto-repair-with-site.md
+- draft: Bismillah Farm and Spices -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bismillah-farm-and-spices-with-site.md
+- draft: Bleu Wine And Spirits -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bleu-wine-and-spirits-with-site.md
+- draft: Blvd Ink So Cal -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-blvd-ink-so-cal-with-site.md
+- draft: Boba Fiend Tea House -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-boba-fiend-tea-house-with-site.md
+- draft: Bobos Beauty Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bobos-beauty-supply-with-site.md
+- draft: Bravo Dental Group and Orthodontics of Corona -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bravo-dental-group-and-orthodontics-of-corona-with-site.md
+- draft: Break the Ice -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-break-the-ice-with-site.md
+- draft: Brenda Ramirez, LDA & Notary -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-brenda-ramirez-lda-notary-with-site.md
+- draft: Bridge Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bridge-tax-services-with-site.md
+- draft: Brockton Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-brockton-insurance-services-with-site.md
+- draft: Bros. Auto Performance & Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bros-auto-performance-repair-with-site.md
+- draft: Brush & Pupps Grooming -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-brush-pupps-grooming-with-site.md
+- draft: Bud's Foreign Car Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-bud-s-foreign-car-services-with-site.md
+- draft: Burger Blvd -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-burger-blvd-with-site.md
+- draft: Burger Point -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-burger-point-with-site.md
+- draft: Bánh Mì Minh Nhat -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-b-nh-m-minh-nhat-with-site.md
+- draft: C and E Machine Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-c-and-e-machine-shop-with-site.md
+- draft: C and N Truck Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-c-and-n-truck-repair-with-site.md
+- draft: CC moon nails in Chino -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-cc-moon-nails-in-chino-with-site.md
+- draft: CSI Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-csi-inc-with-site.md
+- draft: Caballero Wedding Chapel -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-caballero-wedding-chapel-with-site.md
+- draft: Cafe O Creamery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-cafe-o-creamery-with-site.md
+- draft: California Auto and Suspension -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-california-auto-and-suspension-with-site.md
+- draft: Calvary Deaf Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-calvary-deaf-church-with-site.md
+- draft: Camila's Registration Smog -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-camila-s-registration-smog-with-site.md
+- draft: Campillos Embroidery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-campillos-embroidery-with-site.md
+- draft: Capilla de Gracia -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-capilla-de-gracia-with-site.md
+- draft: Capillus Culture -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-capillus-culture-with-site.md
+- draft: Capri Motel -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-capri-motel-with-site.md
+- draft: Carniceria El Cachanilla -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-carniceria-el-cachanilla-with-site.md
+- draft: Carrie Out -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-carrie-out-with-site.md
+- draft: Casa De Oracion - Riverside -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-casa-de-oracion-riverside-with-site.md
+- draft: Casa Mota -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-casa-mota-with-site.md
+- draft: Casa de Su Presencia Ontario -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-casa-de-su-presencia-ontario-with-site.md
+- draft: Castaneda Family Child Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-castaneda-family-child-care-with-site.md
+- draft: Castellon Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-castellon-tacos-with-site.md
+- draft: Center Of Hope -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-center-of-hope-with-site.md
+- draft: Central City Tattoo -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-central-city-tattoo-with-site.md
+- draft: Central Muffler Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-central-muffler-shop-with-site.md
+- draft: Centro Nueva Esperanza -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-centro-nueva-esperanza-with-site.md
+- draft: Centro Santo Tomas de Aquino -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-centro-santo-tomas-de-aquino-with-site.md
+- draft: Champion Auto Service -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-champion-auto-service-with-site.md
+- draft: Champion Taekwondo -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-champion-taekwondo-with-site.md
+- draft: Char'N Grill -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-char-n-grill-with-site.md
+- draft: Characters Sportsbar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-characters-sportsbar-with-site.md
+- draft: Chino Hills Barbers -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-chino-hills-barbers-with-site.md
+- draft: Chris's Burgers -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-chris-s-burgers-with-site.md
+- draft: Christy's Donut Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-christy-s-donut-shop-with-site.md
+- draft: Chuy's Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-chuy-s-market-with-site.md
+- draft: City Male Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-city-male-barbershop-with-site.md
+- draft: CoLab Kitchens -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-colab-kitchens-with-site.md
+- draft: Condron Coffee -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-condron-coffee-with-site.md
+- draft: Confia Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-confia-services-with-site.md
+- draft: Corina's Hair Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-corina-s-hair-salon-with-site.md
+- draft: Corona Puerta De Paz -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-corona-puerta-de-paz-with-site.md
+- draft: Corona Samoan Assembly Of God -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-corona-samoan-assembly-of-god-with-site.md
+- draft: Corporate Packaging Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-corporate-packaging-inc-with-site.md
+- draft: Cowtown Singles Square Dance -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-cowtown-singles-square-dance-with-site.md
+- draft: Crowleys Tavern Pizza and Brew -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-crowleys-tavern-pizza-and-brew-with-site.md
+- draft: Crown Wigs & Beauty Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-crown-wigs-beauty-supply-with-site.md
+- draft: Culebra Cigar Co. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-culebra-cigar-co-with-site.md
+- draft: DJS Glass & Mirrors -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-djs-glass-mirrors-with-site.md
+- draft: DJs Hair Design -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-djs-hair-design-with-site.md
+- draft: DPA Transmissions -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dpa-transmissions-with-site.md
+- draft: Dad's Tacos and Burritos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dad-s-tacos-and-burritos-with-site.md
+- draft: Daddys Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-daddys-liquor-with-site.md
+- draft: Danny's Automotive Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-danny-s-automotive-repair-with-site.md
+- draft: Deane's Bar and Thrill -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-deane-s-bar-and-thrill-with-site.md
+- draft: Del Rosa Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-del-rosa-massage-with-site.md
+- draft: Delicias La Michoacana ICE CREAM -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-delicias-la-michoacana-ice-cream-with-site.md
+- draft: Delta Drugs -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-delta-drugs-with-site.md
+- draft: Dentistry at Empire Lakes -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dentistry-at-empire-lakes-with-site.md
+- draft: Diamond D Trucks -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-diamond-d-trucks-with-site.md
+- draft: Diane's Deli -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-diane-s-deli-with-site.md
+- draft: Discount Auto Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-discount-auto-center-with-site.md
+- draft: Dispatch Trucking -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dispatch-trucking-with-site.md
+- draft: Dominion Life Apostolic Ministries -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dominion-life-apostolic-ministries-with-site.md
+- draft: Don Diablos Ceviche Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-don-diablos-ceviche-bar-with-site.md
+- draft: Donut King -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-donut-king-with-site.md
+- draft: Donut Star -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-donut-star-with-site.md
+- draft: Donut Town Highland -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-donut-town-highland-with-site.md
+- draft: Doraval Discount -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-doraval-discount-with-site.md
+- draft: Dova Cafe -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dova-cafe-with-site.md
+- draft: Dr. Ana Godoy -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dr-ana-godoy-with-site.md
+- draft: Dr. Gill's Family Dentistry-Colton -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dr-gill-s-family-dentistry-colton-with-site.md
+- draft: Draft Cuts Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-draft-cuts-barbershop-with-site.md
+- draft: Durans family Daycare -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-durans-family-daycare-with-site.md
+- draft: Dynasty Suites Redlands - Loma Linda -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-dynasty-suites-redlands-loma-linda-with-site.md
+- draft: EL Caballo Mufflers -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-caballo-mufflers-with-site.md
+- draft: EZKICKS -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ezkicks-with-site.md
+- draft: Earth Roots -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-earth-roots-with-site.md
+- draft: Eastwest Physical Therapy -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-eastwest-physical-therapy-with-site.md
+- draft: Eden East Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-eden-east-bar-with-site.md
+- draft: El Paraiso Salvadoreno -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-paraiso-salvadoreno-with-site.md
+- draft: El Pollo Dorado & Mexican Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-pollo-dorado-mexican-food-with-site.md
+- draft: El Primo Smog -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-primo-smog-with-site.md
+- draft: El Rey Tacos Y Mariscos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-rey-tacos-y-mariscos-with-site.md
+- draft: El Rico Pollo -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-rico-pollo-with-site.md
+- draft: El Tarasco Meat Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-tarasco-meat-market-with-site.md
+- draft: El Zacatecas -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-el-zacatecas-with-site.md
+- draft: Electric Beauty Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-electric-beauty-salon-with-site.md
+- draft: Empire Barber Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-empire-barber-club-with-site.md
+- draft: Escuela Si Se Puede -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-escuela-si-se-puede-with-site.md
+- draft: Express Automotive & Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-express-automotive-tires-with-site.md
+- draft: F I S Auto Rebuilder -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-f-i-s-auto-rebuilder-with-site.md
+- draft: Faith Southern Baptist Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-faith-southern-baptist-church-with-site.md
+- draft: Family street food -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-family-street-food-with-site.md
+- draft: Fast 5 Pizza -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-fast-5-pizza-with-site.md
+- draft: Fast Batteries -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-fast-batteries-with-site.md
+- draft: Fellowship Warehousing & Logistics -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-fellowship-warehousing-logistics-with-site.md
+- draft: Feniks Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-feniks-auto-with-site.md
+- draft: Fighter's Corner -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-fighter-s-corner-with-site.md
+- draft: Flats Wings And Fry Haven -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-flats-wings-and-fry-haven-with-site.md
+- draft: Flights Bar and Eats -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-flights-bar-and-eats-with-site.md
+- draft: Flotrice Hair Boutique & Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-flotrice-hair-boutique-salon-with-site.md
+- draft: Fontana Best Lube -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-fontana-best-lube-with-site.md
+- draft: Fontana Tire Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-fontana-tire-center-with-site.md
+- draft: Fontana Window Tint and Upholstery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-fontana-window-tint-and-upholstery-with-site.md
+- draft: Food House Persian Cuisine -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-food-house-persian-cuisine-with-site.md
+- draft: Foothill Suites -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-foothill-suites-with-site.md
+- draft: Galicia's Water & Ice Cream -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-galicia-s-water-ice-cream-with-site.md
+- draft: Gamer's Haven SoCal -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-gamer-s-haven-socal-with-site.md
+- draft: Gangs to Grace Car Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-gangs-to-grace-car-club-with-site.md
+- draft: Garden Inn -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-garden-inn-with-site.md
+- draft: Gaye Marie's Sewing Lab -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-gaye-marie-s-sewing-lab-with-site.md
+- draft: General Auto Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-general-auto-care-with-site.md
+- draft: German and Japanese Auto Pro -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-german-and-japanese-auto-pro-with-site.md
+- draft: Get Thin Treatments -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-get-thin-treatments-with-site.md
+- draft: Godina Custom Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-godina-custom-services-with-site.md
+- draft: Golden Bear Towing -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-golden-bear-towing-with-site.md
+- draft: Golden Chopstix -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-golden-chopstix-with-site.md
+- draft: Golden Chopstix Rialto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-golden-chopstix-rialto-with-site.md
+- draft: Golden Dragon Chinese Fast Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-golden-dragon-chinese-fast-food-with-site.md
+- draft: Golden Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-golden-nails-with-site.md
+- draft: Good Price Restaurant Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-good-price-restaurant-supply-with-site.md
+- draft: Goyo’s Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-goyo-s-tires-with-site.md
+- draft: Grace Alive Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-grace-alive-church-with-site.md
+- draft: Granados Body Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-granados-body-shop-with-site.md
+- draft: Grande Auto Body -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-grande-auto-body-with-site.md
+- draft: Greatcuts Hair Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-greatcuts-hair-care-with-site.md
+- draft: Greater Light Community Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-greater-light-community-church-with-site.md
+- draft: Green Tech Collision Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-green-tech-collision-center-with-site.md
+- draft: Guerreros Birrieria -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-guerreros-birrieria-with-site.md
+- draft: Guizars Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-guizars-insurance-services-with-site.md
+- draft: HKBP Indonesian Lutheran Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hkbp-indonesian-lutheran-church-with-site.md
+- draft: HOTH Gift shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hoth-gift-shop-with-site.md
+- draft: Hair Creations -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hair-creations-with-site.md
+- draft: HeBrews Coffee & Water -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hebrews-coffee-water-with-site.md
+- draft: Heavy Clouds Smoke and Vape Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-heavy-clouds-smoke-and-vape-shop-with-site.md
+- draft: Henry Rodriguez Auto Upholstery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-henry-rodriguez-auto-upholstery-with-site.md
+- draft: Hi-Tech Auto Repair, Pomona -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hi-tech-auto-repair-pomona-with-site.md
+- draft: HiHi Tea House -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hihi-tea-house-with-site.md
+- draft: Hibachi 38 Truck Supreme -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hibachi-38-truck-supreme-with-site.md
+- draft: Highland Hand Car Wash -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-highland-hand-car-wash-with-site.md
+- draft: Hillside Fine Art -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hillside-fine-art-with-site.md
+- draft: Holy Cross Armenian Apostolic Church of Upland -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-holy-cross-armenian-apostolic-church-of-upland-with-site.md
+- draft: Honda and Foreign Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-honda-and-foreign-auto-with-site.md
+- draft: Hope Dealer Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hope-dealer-church-with-site.md
+- draft: Hope For Home Pomona -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hope-for-home-pomona-with-site.md
+- draft: Hotel d'Lins -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hotel-d-lins-with-site.md
+- draft: Hungry Bear Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-hungry-bear-tacos-with-site.md
+- draft: I Nails Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-i-nails-bar-with-site.md
+- draft: I-Wash Express -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-i-wash-express-with-site.md
+- draft: I.E.I Detail Supplies -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-i-e-i-detail-supplies-with-site.md
+- draft: IABC Central Campus -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iabc-central-campus-with-site.md
+- draft: IE Smoke and Vape -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ie-smoke-and-vape-with-site.md
+- draft: Icare Infusion Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-icare-infusion-center-with-site.md
+- draft: Iglesia Apostolica Mission De Amor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iglesia-apostolica-mission-de-amor-with-site.md
+- draft: Iglesia Bautista Nuevo Nacimiento -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iglesia-bautista-nuevo-nacimiento-with-site.md
+- draft: Iglesia De Dios Pentecostal -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iglesia-de-dios-pentecostal-with-site.md
+- draft: Iglesia El Calvario -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iglesia-el-calvario-with-site.md
+- draft: Iglesia Fuente De Vida -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iglesia-fuente-de-vida-with-site.md
+- draft: Iglesia Vision Eterna MV -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iglesia-vision-eterna-mv-with-site.md
+- draft: In The Shadow Fadez Barber Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-in-the-shadow-fadez-barber-lounge-with-site.md
+- draft: In and Out Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-in-and-out-tires-with-site.md
+- draft: India Bazaar - Upland -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-india-bazaar-upland-with-site.md
+- draft: Infinity Community Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-infinity-community-church-with-site.md
+- draft: Inked Empire -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-inked-empire-with-site.md
+- draft: Inland Golf Range -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-inland-golf-range-with-site.md
+- draft: Inland Heart Doctor's Medical -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-inland-heart-doctor-s-medical-with-site.md
+- draft: Irish Cleaners -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-irish-cleaners-with-site.md
+- draft: It's About Time Barber Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-it-s-about-time-barber-shop-with-site.md
+- draft: J & M Trophies -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-j-m-trophies-with-site.md
+- draft: J&D Income Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-j-d-income-tax-services-with-site.md
+- draft: J&L D Sunset Wholesale -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-j-l-d-sunset-wholesale-with-site.md
+- draft: J&O fast motors -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-j-o-fast-motors-with-site.md
+- draft: J's Family Auto Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-j-s-family-auto-center-with-site.md
+- draft: JB Treasures & Collectibles Antique Mall -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jb-treasures-collectibles-antique-mall-with-site.md
+- draft: JB's Barber Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jb-s-barber-shop-with-site.md
+- draft: JJ Nails & Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jj-nails-spa-with-site.md
+- draft: JP Performance Transmissions -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jp-performance-transmissions-with-site.md
+- draft: Japan Auto Zone -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-japan-auto-zone-with-site.md
+- draft: Japanese Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-japanese-massage-with-site.md
+- draft: Jas Mobile Truck Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jas-mobile-truck-repair-with-site.md
+- draft: Jason's Auto & Diesel Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jason-s-auto-diesel-repair-with-site.md
+- draft: Jason's Wheel Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jason-s-wheel-repair-with-site.md
+- draft: Jay's Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jay-s-market-with-site.md
+- draft: Jayasekera Family Day Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jayasekera-family-day-care-with-site.md
+- draft: Jerry L Pettis Memorial Veterans Hospital -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jerry-l-pettis-memorial-veterans-hospital-with-site.md
+- draft: Jersey Business Park -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jersey-business-park-with-site.md
+- draft: Jimmie Hancock's Formal Wear -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jimmie-hancock-s-formal-wear-with-site.md
+- draft: Joes Fleet Paint (J&E TRUKNBUS INC) -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-joes-fleet-paint-j-e-truknbus-inc-with-site.md
+- draft: John Coon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-john-coon-with-site.md
+- draft: Joshua Center Christian Academy -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-joshua-center-christian-academy-with-site.md
+- draft: Josie's Bakery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-josie-s-bakery-with-site.md
+- draft: JoyasJulie925 -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-joyasjulie925-with-site.md
+- draft: Julian Manuel Tudose -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-julian-manuel-tudose-with-site.md
+- draft: Julian's Raspados -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-julian-s-raspados-with-site.md
+- draft: Jurupa Smoke Shop Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-jurupa-smoke-shop-inc-with-site.md
+- draft: Just Bargain -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-just-bargain-with-site.md
+- draft: K D's Donuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-k-d-s-donuts-with-site.md
+- draft: KB Korner Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-kb-korner-liquor-with-site.md
+- draft: KVCR Public Media -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-kvcr-public-media-with-site.md
+- draft: Kaiser Permanente -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-kaiser-permanente-with-site.md
+- draft: Karl's Auto Machine -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-karl-s-auto-machine-with-site.md
+- draft: Kawasaki Motors -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-kawasaki-motors-with-site.md
+- draft: Keriko Pollos y Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-keriko-pollos-y-tacos-with-site.md
+- draft: King Kebab -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-king-kebab-with-site.md
+- draft: Kingdom Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-kingdom-barbershop-with-site.md
+- draft: Kitty Nails Spa 2 -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-kitty-nails-spa-2-with-site.md
+- draft: Kiyora Sushi -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-kiyora-sushi-with-site.md
+- draft: Klownski Vendors and Small business owners -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-klownski-vendors-and-small-business-owners-with-site.md
+- draft: L & L Nursery Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-l-l-nursery-supply-with-site.md
+- draft: L.N.Eyebrows Threading(Brow Bar threading studio) -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-l-n-eyebrows-threading-brow-bar-threading-studio-with-site.md
+- draft: LUMI Cake Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lumi-cake-supply-with-site.md
+- draft: La Cadena Events Center Hall -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-cadena-events-center-hall-with-site.md
+- draft: La Cascada -Drinking Water & Ice- -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-cascada-drinking-water-ice-with-site.md
+- draft: La Cocina de Sivar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-cocina-de-sivar-with-site.md
+- draft: La Garrafa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-garrafa-with-site.md
+- draft: La Isla de Ixtapa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-isla-de-ixtapa-with-site.md
+- draft: La Katrina Mexican Grill and Cantina -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-katrina-mexican-grill-and-cantina-with-site.md
+- draft: La Mazorca -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-mazorca-with-site.md
+- draft: La Michoacana Ice Cream Bars & More -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-michoacana-ice-cream-bars-more-with-site.md
+- draft: La Michoacana Ice Cream Parlor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-michoacana-ice-cream-parlor-with-site.md
+- draft: La Michoacana Moderna -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-michoacana-moderna-with-site.md
+- draft: La Reyna Meat Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-reyna-meat-market-with-site.md
+- draft: La Sabrosona Bakery Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-sabrosona-bakery-inc-with-site.md
+- draft: La Sierra Multiservices -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-sierra-multiservices-with-site.md
+- draft: La Truck Sales -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-la-truck-sales-with-site.md
+- draft: Laundry Day Laundromat/Wash N Fold -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-laundry-day-laundromat-wash-n-fold-with-site.md
+- draft: Laura's Wellness Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-laura-s-wellness-spa-with-site.md
+- draft: Laura's Zumba Lovers Studio & Nutrition -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-laura-s-zumba-lovers-studio-nutrition-with-site.md
+- draft: Le DEE Thai Cuisine -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-le-dee-thai-cuisine-with-site.md
+- draft: Liam's Irish Pub & Fare -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-liam-s-irish-pub-fare-with-site.md
+- draft: Liberty Pizza -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-liberty-pizza-with-site.md
+- draft: Licha Barber & Beauty Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-licha-barber-beauty-salon-with-site.md
+- draft: Lily Nails & Lash -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lily-nails-lash-with-site.md
+- draft: Lim's Honda Acura -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lim-s-honda-acura-with-site.md
+- draft: Limitless Automotive Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-limitless-automotive-group-with-site.md
+- draft: Lincoln Smoke Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lincoln-smoke-shop-with-site.md
+- draft: Lions Den -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lions-den-with-site.md
+- draft: Living By Faith Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-living-by-faith-church-with-site.md
+- draft: Liz's Barber & Beauty -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-liz-s-barber-beauty-with-site.md
+- draft: Los Compadres Smog Check -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-los-compadres-smog-check-with-site.md
+- draft: Los Cuates Raspados & mas. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-los-cuates-raspados-mas-with-site.md
+- draft: Los Gallos Boxing Academy -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-los-gallos-boxing-academy-with-site.md
+- draft: Lourdes Cardoso Skin Spa. Lourdes Cardoso DDS, Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lourdes-cardoso-skin-spa-lourdes-cardoso-dds-inc-with-site.md
+- draft: Love Letter Pizza & Chicken -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-love-letter-pizza-chicken-with-site.md
+- draft: Low Cost Auto Glass -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-low-cost-auto-glass-with-site.md
+- draft: Luque's Cars Alarms & Tint -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-luque-s-cars-alarms-tint-with-site.md
+- draft: Lux Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lux-spa-with-site.md
+- draft: Luxe 22 Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-luxe-22-salon-with-site.md
+- draft: M and M Video Games -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-m-and-m-video-games-with-site.md
+- draft: MOON GRILL Hawaiian BBQ -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-moon-grill-hawaiian-bbq-with-site.md
+- draft: MRB Deer Creek Car Wash -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mrb-deer-creek-car-wash-with-site.md
+- draft: MSG Bookkeeping and Tax Service -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-msg-bookkeeping-and-tax-service-with-site.md
+- draft: MYLA Mexican Bistro -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-myla-mexican-bistro-with-site.md
+- draft: Mad Tech Diesel Workz -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mad-tech-diesel-workz-with-site.md
+- draft: Maiz Cocina -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-maiz-cocina-with-site.md
+- draft: Mama T Parenti's Delicatessen -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mama-t-parenti-s-delicatessen-with-site.md
+- draft: Manna Donuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-manna-donuts-with-site.md
+- draft: Manny's Auto Body -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-manny-s-auto-body-with-site.md
+- draft: Manny’s Car Spot -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-manny-s-car-spot-with-site.md
+- draft: Manuel's Tires Wheel & Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-manuel-s-tires-wheel-auto-with-site.md
+- draft: Mario's Auto Works Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mario-s-auto-works-inc-with-site.md
+- draft: Mariscos Chinola -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mariscos-chinola-with-site.md
+- draft: Mariscos El Puerto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mariscos-el-puerto-with-site.md
+- draft: Mariscos Espinoza -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mariscos-espinoza-with-site.md
+- draft: Marks Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-marks-auto-with-site.md
+- draft: Mars Studio -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mars-studio-with-site.md
+- draft: Marthas Income Tax -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-marthas-income-tax-with-site.md
+- draft: Mas Auto and Truck Electric -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mas-auto-and-truck-electric-with-site.md
+- draft: Master Nuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-master-nuts-with-site.md
+- draft: Mayen Truck Accessories -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mayen-truck-accessories-with-site.md
+- draft: Meadowbrook Boxing Academy -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-meadowbrook-boxing-academy-with-site.md
+- draft: Mei Mei Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mei-mei-spa-with-site.md
+- draft: Melis PetShop Feed&Supply -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-melis-petshop-feed-supply-with-site.md
+- draft: Mens Suits King Fashion -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mens-suits-king-fashion-with-site.md
+- draft: Metamorphosis -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-metamorphosis-with-site.md
+- draft: Metro Supermarket -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-metro-supermarket-with-site.md
+- draft: Metropolitan Medical Clinics -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-metropolitan-medical-clinics-with-site.md
+- draft: Mia's Kitchen -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mia-s-kitchen-with-site.md
+- draft: Milliken Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-milliken-liquor-with-site.md
+- draft: Mills Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mills-market-with-site.md
+- draft: Mission Bell Motorworks -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mission-bell-motorworks-with-site.md
+- draft: Mission Collision & Motoring -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mission-collision-motoring-with-site.md
+- draft: Mode San Bernardino -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mode-san-bernardino-with-site.md
+- draft: Monica's | Mexican Food -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-monica-s-mexican-food-with-site.md
+- draft: Moon Auto Collision -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-moon-auto-collision-with-site.md
+- draft: Moreno Valley Low Cost Furniture Outlet -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-moreno-valley-low-cost-furniture-outlet-with-site.md
+- draft: Mount Zion Church of God In Christ -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-mount-zion-church-of-god-in-christ-with-site.md
+- draft: Muro's Clay Pots -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-muro-s-clay-pots-with-site.md
+- draft: ND Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-nd-nails-with-site.md
+- draft: Napoleon Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-napoleon-lounge-with-site.md
+- draft: Native Son -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-native-son-with-site.md
+- draft: Neighborhood Food Pantry -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-neighborhood-food-pantry-with-site.md
+- draft: Neo Martial Arts -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-neo-martial-arts-with-site.md
+- draft: New Beginnings Christian Fellowship -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-new-beginnings-christian-fellowship-with-site.md
+- draft: New City Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-new-city-church-with-site.md
+- draft: New Indian Restaurant -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-new-indian-restaurant-with-site.md
+- draft: New Look Beauty Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-new-look-beauty-salon-with-site.md
+- draft: Newlook Eyebrow Threading -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-newlook-eyebrow-threading-with-site.md
+- draft: Nichos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-nichos-with-site.md
+- draft: Nicole Family Day Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-nicole-family-day-care-with-site.md
+- draft: Nidia Income Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-nidia-income-tax-services-with-site.md
+- draft: Nik Knack Ranch -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-nik-knack-ranch-with-site.md
+- draft: Nikki's Pet Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-nikki-s-pet-spa-with-site.md
+- draft: Norco Auto Excellence -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-norco-auto-excellence-with-site.md
+- draft: Norco RV Storage -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-norco-rv-storage-with-site.md
+- draft: Norco Urgent Care Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-norco-urgent-care-center-with-site.md
+- draft: O. Poke and Boba -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-o-poke-and-boba-with-site.md
+- draft: Oasis Dental -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-oasis-dental-with-site.md
+- draft: Old School Motorsports -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-old-school-motorsports-with-site.md
+- draft: Olive Massage -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-olive-massage-with-site.md
+- draft: One Nail&Lash -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-one-nail-lash-with-site.md
+- draft: Oscar's Auto Care & Smog Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-oscar-s-auto-care-smog-services-with-site.md
+- draft: P & S Truck Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-p-s-truck-center-with-site.md
+- draft: PC Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pc-auto-repair-with-site.md
+- draft: PHO VIET -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pho-viet-with-site.md
+- draft: Pacific Stereo -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pacific-stereo-with-site.md
+- draft: Pain Cave Boxing and Muay Thai -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pain-cave-boxing-and-muay-thai-with-site.md
+- draft: PapaPollo -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-papapollo-with-site.md
+- draft: Paul Williams Gallery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-paul-williams-gallery-with-site.md
+- draft: People's Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-people-s-care-with-site.md
+- draft: Pepper Tree Motel -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pepper-tree-motel-with-site.md
+- draft: Pho Spot -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pho-spot-with-site.md
+- draft: Pierce Automotive -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pierce-automotive-with-site.md
+- draft: Pita Street -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pita-street-with-site.md
+- draft: Platinum VIP Detailing -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-platinum-vip-detailing-with-site.md
+- draft: Plaza Senior -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-plaza-senior-with-site.md
+- draft: Plush Pups pet boutique and spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-plush-pups-pet-boutique-and-spa-with-site.md
+- draft: Poke Hana -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-poke-hana-with-site.md
+- draft: Pomona Valley Transfer Station -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pomona-valley-transfer-station-with-site.md
+- draft: Posh Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-posh-nails-with-site.md
+- draft: Pothead cafe -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pothead-cafe-with-site.md
+- draft: Pound for Pound -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pound-for-pound-with-site.md
+- draft: Preserve What You Love -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-preserve-what-you-love-with-site.md
+- draft: Primo's Transmission Total Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-primo-s-transmission-total-care-with-site.md
+- draft: Printshop SB -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-printshop-sb-with-site.md
+- draft: Proshop Automotive Inc -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-proshop-automotive-inc-with-site.md
+- draft: Pub 86 -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pub-86-with-site.md
+- draft: Pure Roots Wellness Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-pure-roots-wellness-center-with-site.md
+- draft: Q&V Auto Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-q-v-auto-repair-with-site.md
+- draft: Queens Jewelers -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-queens-jewelers-with-site.md
+- draft: Quetzal Express -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-quetzal-express-with-site.md
+- draft: Quick Pick Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-quick-pick-liquor-with-site.md
+- draft: Quicker Liquor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-quicker-liquor-with-site.md
+- draft: R Choice Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-r-choice-market-with-site.md
+- draft: R&B Tea -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-r-b-tea-with-site.md
+- draft: R&B Tea Ontario -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-r-b-tea-ontario-with-site.md
+- draft: RJ Welding and Custom Trailers -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rj-welding-and-custom-trailers-with-site.md
+- draft: RSR Tattoos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rsr-tattoos-with-site.md
+- draft: Rainbow Chiropractic -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rainbow-chiropractic-with-site.md
+- draft: Ralph's Muffler and Welding Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ralph-s-muffler-and-welding-services-with-site.md
+- draft: Rancho Alegre -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rancho-alegre-with-site.md
+- draft: Rancho Cucamonga Arabic Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rancho-cucamonga-arabic-church-with-site.md
+- draft: Rancho Janitorial Supplies -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rancho-janitorial-supplies-with-site.md
+- draft: Rancho Los Compadres -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rancho-los-compadres-with-site.md
+- draft: Rancho UTV -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rancho-utv-with-site.md
+- draft: Raspados Parque Morelos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-raspados-parque-morelos-with-site.md
+- draft: Real Estate & Business Insurance Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-real-estate-business-insurance-services-with-site.md
+- draft: Realty Masters & Associates -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-realty-masters-associates-with-site.md
+- draft: Red Diamond Home Loans -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-red-diamond-home-loans-with-site.md
+- draft: Redd Robin Studios -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-redd-robin-studios-with-site.md
+- draft: Redlands Chrysler Dodge Jeep Ram Commercial Fleet Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-redlands-chrysler-dodge-jeep-ram-commercial-fleet-center-with-site.md
+- draft: Redlands Executive Suites -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-redlands-executive-suites-with-site.md
+- draft: Regency Inn and Suites -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-regency-inn-and-suites-with-site.md
+- draft: Reliant Family Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-reliant-family-auto-with-site.md
+- draft: Restaurant & Taqueria Los Paisanos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-restaurant-taqueria-los-paisanos-with-site.md
+- draft: Rialto Motor Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rialto-motor-group-with-site.md
+- draft: Riverside Urgent Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-riverside-urgent-care-with-site.md
+- draft: Room 77 -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-room-77-with-site.md
+- draft: Royal Tire Corp -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-royal-tire-corp-with-site.md
+- draft: Rudys auto body -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rudys-auto-body-with-site.md
+- draft: Ryu Kai Karate-Do Shotokan USA -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ryu-kai-karate-do-shotokan-usa-with-site.md
+- draft: Saber Trucking School INC Before C&R trucking academy school -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-saber-trucking-school-inc-before-c-r-trucking-academy-school-with-site.md
+- draft: Sacred Heart Dental Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sacred-heart-dental-care-with-site.md
+- draft: Said Cuts -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-said-cuts-with-site.md
+- draft: Saigon Delights (Traditional Pho - Banh Mi) -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-saigon-delights-traditional-pho-banh-mi-with-site.md
+- draft: Salas & Mora Immigration and Tax Services -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-salas-mora-immigration-and-tax-services-with-site.md
+- draft: Salon Blue Aveda Upland -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-salon-blue-aveda-upland-with-site.md
+- draft: Salon Di Capelli -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-salon-di-capelli-with-site.md
+- draft: Salon Madrid -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-salon-madrid-with-site.md
+- draft: Sam Bargain -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sam-bargain-with-site.md
+- draft: Scorpion Billiards -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-scorpion-billiards-with-site.md
+- draft: Sent Out Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sent-out-church-with-site.md
+- draft: Serena Nails -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-serena-nails-with-site.md
+- draft: Sergio's Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sergio-s-tires-with-site.md
+- draft: Set Free Church- Mtn. View -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-set-free-church-mtn-view-with-site.md
+- draft: Signature Nails & Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-signature-nails-spa-with-site.md
+- draft: Silk Eyebrow Threading -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-silk-eyebrow-threading-with-site.md
+- draft: Sita Threading -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sita-threading-with-site.md
+- draft: Smoke 4 Less -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-smoke-4-less-with-site.md
+- draft: Smoke Plus -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-smoke-plus-with-site.md
+- draft: Solid Rock Restoration Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-solid-rock-restoration-church-with-site.md
+- draft: Sombrero Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sombrero-market-with-site.md
+- draft: Sonora Restaurant -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sonora-restaurant-with-site.md
+- draft: Sons Of Ramos Auto -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sons-of-ramos-auto-with-site.md
+- draft: South Side Saloon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-south-side-saloon-with-site.md
+- draft: Southern California Fleet Services Inc. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-southern-california-fleet-services-inc-with-site.md
+- draft: Southridge Dental Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-southridge-dental-group-with-site.md
+- draft: St. Elias Syriac Orthodox Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-st-elias-syriac-orthodox-church-with-site.md
+- draft: Star Nails and Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-star-nails-and-spa-with-site.md
+- draft: Stardust Homes -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-stardust-homes-with-site.md
+- draft: Street Designs -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-street-designs-with-site.md
+- draft: Studio Savannah Hair Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-studio-savannah-hair-salon-with-site.md
+- draft: Styles by Oly -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-styles-by-oly-with-site.md
+- draft: Subs & Spuds -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-subs-spuds-with-site.md
+- draft: Sugarland Monrovia -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sugarland-monrovia-with-site.md
+- draft: Sunny Kids Dental -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sunny-kids-dental-with-site.md
+- draft: Super Penny -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-super-penny-with-site.md
+- draft: Super Penny Mart -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-super-penny-mart-with-site.md
+- draft: Super Sergio's -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-super-sergio-s-with-site.md
+- draft: Superior ADAS and Calibrations -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-superior-adas-and-calibrations-with-site.md
+- draft: Sweet Esthetics -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sweet-esthetics-with-site.md
+- draft: SweetThings Cupcakery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-sweetthings-cupcakery-with-site.md
+- draft: Swirls Soft Serve -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-swirls-soft-serve-with-site.md
+- draft: T Shirts Outlet -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-t-shirts-outlet-with-site.md
+- draft: TAB Dentistry -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tab-dentistry-with-site.md
+- draft: TRA BOBA & SNACK -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tra-boba-snack-with-site.md
+- draft: Taco Bout Good -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-taco-bout-good-with-site.md
+- draft: Tacos Calentano -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tacos-calentano-with-site.md
+- draft: Tacos El Guero -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tacos-el-guero-with-site.md
+- draft: Tacos Marline -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tacos-marline-with-site.md
+- draft: Tacos el Juanito -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tacos-el-juanito-with-site.md
+- draft: Tacos y Mariscos La Gloria -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tacos-y-mariscos-la-gloria-with-site.md
+- draft: Taqueria La Faena -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-taqueria-la-faena-with-site.md
+- draft: Teagarden Muffler & Custom Air Suspension -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-teagarden-muffler-custom-air-suspension-with-site.md
+- draft: Team Success Insurance -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-team-success-insurance-with-site.md
+- draft: Teddy's Laundry - Fontana -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-teddy-s-laundry-fontana-with-site.md
+- draft: Templo de Alabanza Bendicion USA -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-templo-de-alabanza-bendicion-usa-with-site.md
+- draft: Thalía Rangel Studio -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-thali-a-rangel-studio-with-site.md
+- draft: The Ant Hub Boba -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-ant-hub-boba-with-site.md
+- draft: The Bambino Barbershop Ontario -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-bambino-barbershop-ontario-with-site.md
+- draft: The Bulldog Bar and Grill -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-bulldog-bar-and-grill-with-site.md
+- draft: The Dirty Window Gallery -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-dirty-window-gallery-with-site.md
+- draft: The Door Church Colton -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-door-church-colton-with-site.md
+- draft: The Draft Sports Complex -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-draft-sports-complex-with-site.md
+- draft: The Fade Factory Barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-fade-factory-barbershop-with-site.md
+- draft: The Farmers' Market at The Grove School -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-farmers-market-at-the-grove-school-with-site.md
+- draft: The Grid Fitness Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-grid-fitness-club-with-site.md
+- draft: The Hair Story Salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-hair-story-salon-with-site.md
+- draft: The Hair Witch Project -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-hair-witch-project-with-site.md
+- draft: The Hilltop Collection Banquet Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-hilltop-collection-banquet-center-with-site.md
+- draft: The House of Vape and Smoke -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-house-of-vape-and-smoke-with-site.md
+- draft: The Income Tax Office -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-income-tax-office-with-site.md
+- draft: The Jet Bar & Night Club -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-jet-bar-night-club-with-site.md
+- draft: The Laundry Place on Orange -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-laundry-place-on-orange-with-site.md
+- draft: The Lobby Cocktail Lounge and Kitchen -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-lobby-cocktail-lounge-and-kitchen-with-site.md
+- draft: The Lords House -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-lords-house-with-site.md
+- draft: The Marquis- Neighborhood Bar & Hangout -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-marquis-neighborhood-bar-hangout-with-site.md
+- draft: The Office Bar -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-office-bar-with-site.md
+- draft: The Patio Grill & Cantina -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-patio-grill-cantina-with-site.md
+- draft: The Pipe King -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-pipe-king-with-site.md
+- draft: The Pond at Casey Orchards, LLC. -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-pond-at-casey-orchards-llc-with-site.md
+- draft: The Print Factory -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-print-factory-with-site.md
+- draft: The Refuge Cigar Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-refuge-cigar-lounge-with-site.md
+- draft: The Riverside Art Parlor -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-riverside-art-parlor-with-site.md
+- draft: The Tint Place -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-tint-place-with-site.md
+- draft: The Treehouse Cafe -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-treehouse-cafe-with-site.md
+- draft: The Village Claremont -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-village-claremont-with-site.md
+- draft: Thirsty Girl Coffee -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-thirsty-girl-coffee-with-site.md
+- draft: Tiffany Inn Corona -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tiffany-inn-corona-with-site.md
+- draft: Tint Lab -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tint-lab-with-site.md
+- draft: Tobacco Crush -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tobacco-crush-with-site.md
+- draft: Tom's #1 World Famous Chili Burgers -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tom-s-1-world-famous-chili-burgers-with-site.md
+- draft: Toni Moore Clothing -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-toni-moore-clothing-with-site.md
+- draft: Tony’s BBQ -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tony-s-bbq-with-site.md
+- draft: Topete Muffler -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-topete-muffler-with-site.md
+- draft: Topo's Restaurant Bar & Banquet Facility -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-topo-s-restaurant-bar-banquet-facility-with-site.md
+- draft: Toys 4 U -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-toys-4-u-with-site.md
+- draft: Trance and Dental Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-trance-and-dental-spa-with-site.md
+- draft: UA Tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ua-tires-with-site.md
+- draft: Ultimate Performance Auto & Truck Repair -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ultimate-performance-auto-truck-repair-with-site.md
+- draft: United Mobile Homes Sales -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-united-mobile-homes-sales-with-site.md
+- draft: Unity Church of Truth -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-unity-church-of-truth-with-site.md
+- draft: Universal tire muffler and alignment -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-universal-tire-muffler-and-alignment-with-site.md
+- draft: Unlimited Car Sound -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-unlimited-car-sound-with-site.md
+- draft: Unlimited Cutz Barber Shop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-unlimited-cutz-barber-shop-with-site.md
+- draft: VFW Post 9223 -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-vfw-post-9223-with-site.md
+- draft: Valley Ice Cream -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-valley-ice-cream-with-site.md
+- draft: Valley Motel -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-valley-motel-with-site.md
+- draft: Vilchez Auto Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-vilchez-auto-care-with-site.md
+- draft: Villa Del Mar Fontana -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-villa-del-mar-fontana-with-site.md
+- draft: Village Dental Care -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-village-dental-care-with-site.md
+- draft: Vip Nail 💅🏼 Spa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-vip-nail-spa-with-site.md
+- draft: Voice Of Truth Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-voice-of-truth-church-with-site.md
+- draft: WIN- Chino -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-win-chino-with-site.md
+- draft: Watch Works -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-watch-works-with-site.md
+- draft: Werner & Company CPAs Accounting Firm -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-werner-company-cpas-accounting-firm-with-site.md
+- draft: Wheelers Motorsports -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-wheelers-motorsports-with-site.md
+- draft: Whiskey Republic Spirits & Kitchen -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-whiskey-republic-spirits-kitchen-with-site.md
+- draft: Woods Corner -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-woods-corner-with-site.md
+- draft: Xtreme Autosound -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-xtreme-autosound-with-site.md
+- draft: YR Water store & Asian Market -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-yr-water-store-asian-market-with-site.md
+- draft: Yucaipa Pizza & Billiards -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-yucaipa-pizza-billiards-with-site.md
+- draft: Zendejas Tacos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-zendejas-tacos-with-site.md
+- draft: Zilla Suites Riverside -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-zilla-suites-riverside-with-site.md
+- draft: brother hair salon -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-brother-hair-salon-with-site.md
+- draft: exc wheels tires -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-exc-wheels-tires-with-site.md
+- draft: garagehorch -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-garagehorch-with-site.md
+- draft: iPhone Repair Pros Riverside -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-iphone-repair-pros-riverside-with-site.md
+- draft: karnales barbershop -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-karnales-barbershop-with-site.md
+- draft: taco land -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-taco-land-with-site.md
+- draft: On Fire Auto Customs -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-on-fire-auto-customs-with-site.md
+- draft: Palm Steel Welding -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-palm-steel-welding-with-site.md
+- draft: Runa Party Essentials -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-runa-party-essentials-with-site.md
+- draft: Zambrano Plumbing Group -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-zambrano-plumbing-group-with-site.md
+- draft: Freddysprofessionalfontana -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-freddysprofessionalfontana-with-site.md
+- draft: Ivan's Hair Professionals -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ivan-s-hair-professionals-with-site.md
+- draft: Lytle Creek Shooting Range -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lytle-creek-shooting-range-with-site.md
+- draft: Perfect Peace Christian Center -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-perfect-peace-christian-center-with-site.md
+- draft: Tacos Los Palomos -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-tacos-los-palomos-with-site.md
+- draft: ATTIC Church -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-attic-church-with-site.md
+- draft: Biddle Beauty Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-biddle-beauty-lounge-with-site.md
+- draft: Churros Estilo Jalisco -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-churros-estilo-jalisco-with-site.md
+- draft: Collectible Exchange -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-collectible-exchange-with-site.md
+- draft: Holy Name of Jesus Church AACC -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-holy-name-of-jesus-church-aacc-with-site.md
+- draft: I'm Single -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-i-m-single-with-site.md
+- draft: Landmark Coffee Roasters -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-landmark-coffee-roasters-with-site.md
+- draft: Ministerios Amistad Cristiana -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-ministerios-amistad-cristiana-with-site.md
+- draft: Murray Ranch Company -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-murray-ranch-company-with-site.md
+- draft: Rancho El Capulin -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-rancho-el-capulin-with-site.md
+- draft: Redlands Indonesian Sda Fellowship -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-redlands-indonesian-sda-fellowship-with-site.md
+- draft: Templo El-Shaddai -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-templo-el-shaddai-with-site.md
+- draft: The Sandbar & Grill -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-the-sandbar-grill-with-site.md
+- draft: Thomas Winery Plaza -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-thomas-winery-plaza-with-site.md
+- draft: Vida Nueva Claremont -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-vida-nueva-claremont-with-site.md
+- draft: Lovisa -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-lovisa-with-site.md
+- draft: Belvy Lounge -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-belvy-lounge-with-site.md
+- draft: Black Widow Ranch -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-black-widow-ranch-with-site.md
+- draft: Blue Mountain -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-blue-mountain-with-site.md
+- draft: UN POCO De TODO -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-un-poco-de-todo-with-site.md
+
+Invoices written: 0
+
+Payments (PayPal + Stripe watchers): 0 delivered automatically, 0 maintenance matched, 0 flagged for Jessica (never guessed)
+- PayPal watcher skipped: PAYPAL_CLIENT_ID / PAYPAL_CLIENT_SECRET not set yet — automatic delivery is built but not switched on; manual mark-paid (delivery.py) remains the fallback.
+- Stripe watcher skipped: STRIPE_SECRET_KEY not set yet — Stripe payment links/auto-delivery are built but not switched on; the PayPal watcher and manual mark-paid (delivery.py) remain the fallbacks.
+
+Deliveries prepared (paid clients): 0
+
+Maintenance invoices prepared: 0
+
+Auto-check flagged drafts: 1
+- FLAGGED [pitch] UN POCO De TODO -> /home/runner/work/unsited-free-agency/unsited-free-agency/drafts/2026-12-14-un-poco-de-todo-with-site.md
+  - FAILED no-placeholders: TODO/TBD marker found: "TODO"
+
+Next: batch-approve the PASSED set in the review queue in one decision, read only the FLAGGED ones, send what you approve yourself, mark sent so the tracker knows. Passing the auto-check never sends anything. When a client pays by PayPal or Stripe, the watchers deliver automatically once her keys are in (ACTIVATION.md); until then, mark paid (delivery.py) and the final site + delivery draft prepare themselves.
