@@ -11,7 +11,7 @@ import argparse, html, os, re, urllib.parse
 JESSICA_EMAIL = "jessicajohnnwankwo@gmail.com"
 WEBSITE_PRICE_USD, MAINTENANCE_MONTHLY_USD = 300, 50
 BASE = os.path.dirname(os.path.abspath(__file__))
-PREVIEWS_DIR = os.path.join(BASE, "samples")
+PREVIEWS_DIR = os.path.join(BASE, "previews")
 
 def img(pid): return f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w=1600&q=80"
 
